@@ -98,3 +98,13 @@ models:
     base_url: https://apinex.bond/v1
     api_key_env: APINEX_API_KEY
     max_tokens: 16000
+  # Claude via the Claude Code subscription. effort low matches the ~20 reasoning tokens per
+  # attempt the apinex frontier models spent; the CLI takes no temperature or max_tokens.
+  cli-opus5:
+    provider: claude_cli
+    model: claude-opus-5
+    effort: low
+  cli-sonnet5:
+    provider: claude_cli
+    model: claude-sonnet-5
+    effort: low

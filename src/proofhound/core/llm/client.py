@@ -5,6 +5,7 @@ Providers:
   openai             OpenAI models, via the OpenAI SDK
   openai_compatible  any OpenAI-compatible endpoint: Gemini's OpenAI endpoint, vLLM/Ollama
                      serving our fine-tuned small models
+  claude_cli         Claude through the logged-in Claude Code CLI (subscription, no API key)
   fake               scripted replies, for tests
 
 Every request is a single turn (system + one user prompt). Repair loops send the previous
@@ -21,7 +22,7 @@ from pydantic import BaseModel
 
 
 class ModelConfig(BaseModel):
-    provider: str  # anthropic | openai | openai_compatible | fake
+    provider: str  # anthropic | openai | openai_compatible | claude_cli | fake
     model: str = ""
     api_key_env: str | None = None
     # openai/openai_compatible: further key env vars, tried in order once a key runs out of quota
@@ -177,6 +178,62 @@ class OpenAIClient(LLMClient):
         )
 
 
+class ClaudeCLIClient(LLMClient):
+    """Claude via `claude -p`: no tools, our system prompt replaces Claude Code's, run from an
+    empty directory so the model sees only the prompt (never the benchmark's exploit tests)."""
+
+    def __init__(self, name: str, cfg: ModelConfig):
+        import shutil
+        import tempfile
+
+        self.name = name
+        self.cfg = cfg
+        exe = shutil.which("claude")
+        if not exe:
+            raise LLMError("claude CLI not found on PATH")
+        self.exe = exe
+        self.workdir = tempfile.mkdtemp(prefix="proofhound-claude-cli-")
+        # A parent Claude Code session's variables would make the child use the host's auth.
+        self.env = {k: v for k, v in os.environ.items() if not k.upper().startswith(("ANTHROPIC", "CLAUDE"))}
+
+    def complete(self, system: str, prompt: str) -> Completion:
+        import json
+        import subprocess
+
+        sys_file = os.path.join(self.workdir, "system.txt")
+        with open(sys_file, "w", encoding="utf-8") as f:
+            f.write(system)
+        args = [
+            self.exe, "-p", "--model", self.cfg.model, "--tools", "", "--safe-mode",
+            "--no-session-persistence", "--system-prompt-file", sys_file, "--output-format", "json",
+        ]
+        if self.cfg.effort:
+            args += ["--effort", self.cfg.effort]
+        start = time.monotonic()
+        proc = subprocess.run(
+            args, input=prompt, capture_output=True, text=True, encoding="utf-8",
+            cwd=self.workdir, env=self.env, timeout=1800,
+        )
+        try:
+            data = json.loads(proc.stdout)
+        except json.JSONDecodeError:
+            raise LLMError(f"{self.name}: claude CLI exit {proc.returncode}: {(proc.stderr or proc.stdout)[:500]}")
+        if data.get("is_error"):
+            raise LLMError(f"{self.name}: {str(data.get('result'))[:500]}")
+        usage = data.get("usage") or {}
+        input_tokens = sum(usage.get(k) or 0 for k in (
+            "input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+        return Completion(
+            text=data.get("result") or "",
+            input_tokens=input_tokens,
+            output_tokens=usage.get("output_tokens") or 0,
+            model=next(iter(data.get("modelUsage") or {}), self.cfg.model),
+            stop_reason=data.get("stop_reason"),
+            latency_s=time.monotonic() - start,
+            reasoning_tokens=(usage.get("output_tokens_details") or {}).get("thinking_tokens") or 0,
+        )
+
+
 @dataclass
 class FakeClient(LLMClient):
     """Returns scripted replies in order; records every prompt it was sent."""
@@ -198,6 +255,8 @@ def build_client(name: str, cfg: ModelConfig) -> LLMClient:
         return AnthropicClient(name, cfg)
     if cfg.provider in ("openai", "openai_compatible"):
         return OpenAIClient(name, cfg)
+    if cfg.provider == "claude_cli":
+        return ClaudeCLIClient(name, cfg)
     if cfg.provider == "fake":
         return FakeClient(replies=[], name=name)
     raise ValueError(f"unknown LLM provider: {cfg.provider}")
