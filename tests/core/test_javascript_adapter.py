@@ -56,6 +56,57 @@ def test_parse_jazzer_command_injection():
     assert first_target_frame(report.frames) == "lib/command-exists.js:78:22"
 
 
+# A finding raised inside a promise (eslint-fixer_0.1.5, ground-truth run v8): no "==N==" header,
+# and libFuzzer's own "fuzz target exited" report comes before the saved input.
+ASYNC_OUTPUT = """\
+INFO: seed corpus: files: 32 min: 1b max: 21b total: 295b rss: 150Mb
+Error: Command Injection
+    in exec(): called with 'npx eslint --fix jaz_zer'
+    at reportFinding (/opt/jazzer/node_modules/@jazzer.js/core/finding.ts:72:11)
+    at Object.exec (/opt/jazzer/node_modules/@jazzer.js/hooking/manager.ts:379:10)
+    at /work/target/index.js:24:18
+    at new Promise (<anonymous>)
+==1== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 0 ; base unit: 0000000000000000000000000000000000000000
+artifact_prefix='/work/out/'; Test unit written to /work/out/crash-891b95d0
+Base64: Y5SRjNaclJGM
+"""
+
+
+def test_parse_async_finding_without_header():
+    reports = parse_jazzer_output(ASYNC_OUTPUT)
+    [finding] = [r for r in reports if r.is_vulnerability]
+    assert finding.kind == "Command Injection"
+    assert finding.crash_file == "crash-891b95d0"
+    assert first_target_frame(finding.frames) == "index.js:24:18"
+
+
+def test_parse_bluebird_possibly_unhandled_finding():
+    output = (
+        "Possibly unhandled Command Injection\n"
+        "    in exec(): called with 'git blame  jaz_zer'\n"
+        "    at call (/work/target/src/vcs/git.js:24:5)\n"
+    )
+    [report] = parse_jazzer_output(output)
+    assert report.kind == "Command Injection" and report.is_vulnerability
+
+
+def test_target_error_with_detector_text_is_not_a_finding():
+    # Target code throwing `new Error("Command Injection")` has no detector evidence.
+    output = (
+        "Error: Command Injection\n"
+        "    at check (/work/target/index.js:3:9)\n"
+        "==1== ERROR: libFuzzer: fuzz target exited\n"
+    )
+    assert not any(r.is_vulnerability for r in parse_jazzer_output(output))
+
+
+def test_header_finding_keeps_its_crash_file():
+    [report] = parse_jazzer_output(JAZZER_OUTPUT)
+    assert report.crash_file == "crash-7ecae466"
+
+
 def test_parse_uncaught_exception_is_not_a_vulnerability():
     [report] = parse_jazzer_output("==7== Uncaught Exception: TypeError: x is not a function\n")
     assert report.kind == "Uncaught Exception"

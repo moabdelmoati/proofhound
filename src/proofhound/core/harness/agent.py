@@ -5,6 +5,7 @@ from pathlib import Path
 
 from proofhound.core.adapters.base import LanguageAdapter
 from proofhound.core.analysis.call_chain import extract_call_chain
+from proofhound.core.analysis.entry_point import entry_point_section, probe_exports
 from proofhound.core.config import HarnessSettings
 from proofhound.core.datalog.logger import AttemptLogger, AttemptRecord, case_id, case_split
 from proofhound.core.fuzzing.sandbox import DockerSandbox
@@ -59,11 +60,9 @@ class HarnessAgent:
         self.logger = logger
         self.tokens_used = 0
 
-    def produce(self, finding: Finding, target: Path, out: Path) -> Harness | None:
+    def _prepare(self, finding: Finding, target: Path, out: Path) -> str | None:
+        """Seed the corpus and build the generation prompt, or None when the source is missing."""
         function = finding.function
-        if function is None:
-            return None
-
         corpus = out / "corpus"
         corpus.mkdir(parents=True, exist_ok=True)
         if getattr(self.settings, "class_seeds", True) and finding.vuln_class:
@@ -80,10 +79,25 @@ class HarnessAgent:
         call_chain = extract_call_chain(target, finding, v2=getattr(self.settings, "call_chain_v2", True))
         if call_chain:
             print(f"DEBUG [call_chain] {finding.id}:\n{call_chain}\n")
-        prompt = build_prompt(
+        entry_point = ""
+        if getattr(self.settings, "entry_points", False):
+            probe = probe_exports(self.sandbox, target, finding, out)
+            entry_point = entry_point_section(source, source_path.suffix, finding, probe)
+            if entry_point:
+                print(f"DEBUG [entry_point] {finding.id}:\n{entry_point}\n")
+        return build_prompt(
             finding, function_source, source, module, template, self.settings.use_sast_hints,
-            call_chain=call_chain,
+            call_chain=call_chain, entry_point=entry_point,
         )
+
+    def produce(self, finding: Finding, target: Path, out: Path) -> Harness | None:
+        function = finding.function
+        if function is None:
+            return None
+
+        prompt = self._prepare(finding, target, out)
+        if prompt is None:
+            return None
         previous_code, previous_error = "", ""
         previous_check = HarnessCheck()
         max_attempts = max(1, self.settings.large_model_repair_attempts + 1)
@@ -149,27 +163,9 @@ class HarnessAgent:
         function = finding.function
         if function is None:
             return None
-
-        corpus = out / "corpus"
-        corpus.mkdir(parents=True, exist_ok=True)
-        if getattr(self.settings, "class_seeds", True) and finding.vuln_class:
-            seed_corpus(corpus, finding.vuln_class)
-
-        source_path = target / finding.file
-        if not source_path.is_file():
+        prompt = self._prepare(finding, target, out)
+        if prompt is None:
             return None
-        source = source_path.read_text(encoding="utf-8", errors="replace")
-        lines = source.splitlines()
-        function_source = "\n".join(lines[max(0, function.start_line - 1):function.end_line])
-        module = f"/work/target/{finding.file.as_posix()}"
-        template = self.adapter.harness_template(module=module)
-        call_chain = extract_call_chain(target, finding, v2=getattr(self.settings, "call_chain_v2", True))
-        if call_chain:
-            print(f"DEBUG [call_chain] {finding.id}:\n{call_chain}\n")
-        prompt = build_prompt(
-            finding, function_source, source, module, template, self.settings.use_sast_hints,
-            call_chain=call_chain,
-        )
 
         orig_temp = getattr(getattr(self.client, "cfg", None), "temperature", None)
         best_harness: Harness | None = None
@@ -260,10 +256,13 @@ def build_prompt(
     finding: Finding, function_source: str, module_source: str, module: str, template: str,
     use_sast_hints: bool = True,
     call_chain: str = "",
+    entry_point: str = "",
 ) -> str:
     """The generation prompt for `finding`. With SAST hints the sink line is named and marked in
     the function source, so the model knows which statement the input has to reach.
-    call_chain (v4) is a pre-extracted step-by-step path from an exported function to the sink."""
+    call_chain (v4) is a pre-extracted step-by-step path from an exported function to the sink.
+    entry_point is the access path verified by loading the module (core/analysis/entry_point.py);
+    it sits outside the code blocks, so prompt fitting never cuts it."""
     hint = ""
     if use_sast_hints:
         lines = function_source.split("\n")
@@ -280,6 +279,8 @@ def build_prompt(
             f"Finding message: {finding.message}\n"
         )
     chain_section = f"\n{call_chain}\n" if call_chain else ""
+    if entry_point:
+        chain_section += f"\n{entry_point}\n"
     return (
         "Generate a harness that invokes this changed function with fuzz-derived data.\n"
         f"Module path inside the sandbox: {module}\n"

@@ -416,11 +416,19 @@ def _scan_exports_object(source: str) -> dict[str, str]:
                 result[key] = key
         else:
             colon = part.index(":")
-            key = part[:colon].strip()
+            key = part[:colon].strip().strip("'\"")
             val = part[colon + 1:].strip()
-            # Only record simple identifier values (not inline functions/objects)
-            if re.fullmatch(r"\w+", key) and re.fullmatch(r"\w+", val):
+            if not re.fullmatch(r"\w+", key):
+                continue
+            if re.fullmatch(r"\w+", val):
                 result[val] = key
+                continue
+            # Inline function value: `resolve: function resolve(h) {...}` / `run: async (x) => ...`.
+            # The function is collected under its own name or, if anonymous, under the key.
+            fn = re.match(r"(?:async\s+)?function\b\s*\*?\s*(\w+)?", val)
+            if fn or re.match(r"(?:async\s*)?(?:\([^)]*\)|\w+)\s*=>", val):
+                result[(fn.group(1) if fn and fn.group(1) else key)] = key
+                result.setdefault(key, key)
     return result
 
 

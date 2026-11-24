@@ -162,18 +162,40 @@ _HEADER = re.compile(r"^==\d+== (.+)$")
 _TIMEOUT = re.compile(r"ERROR: libFuzzer: timeout")
 _FRAME = re.compile(r"^\s+at ")
 _ARTIFACT = re.compile(r"Test unit written to (\S+)")
+# A detector finding raised inside a promise or callback escapes the fuzz function, so Jazzer never
+# prints its "==N== <Detector>" header: Node prints the error ("Error: Command Injection", or
+# Bluebird's "Possibly unhandled Command Injection") and libFuzzer then reports "fuzz target exited".
+_ASYNC_FINDING = re.compile(
+    r"^(?:Uncaught )?(?:Error: |Possibly unhandled (?:Error: )?)(" + "|".join(SECURITY_DETECTORS) + r")\s*$"
+)
+# Evidence that an async-format report came from a Jazzer bug detector and not from target code that
+# happens to throw an error with the same text: the detector's "in exec(): called with ..." line or
+# a stack frame inside Jazzer itself.
+_DETECTOR_MESSAGE = re.compile(r"^in \S+\(\): called with ")
+
+
+def _from_detector(report: FuzzerReport) -> bool:
+    return bool(_DETECTOR_MESSAGE.match(report.message)) or any(
+        "@jazzer.js/" in frame for frame in report.frames
+    )
 
 
 def parse_jazzer_output(output: str) -> list[FuzzerReport]:
     reports: list[FuzzerReport] = []
+    async_reports: list[FuzzerReport] = []
     current: FuzzerReport | None = None
     last_artifact: str | None = None
+    unsaved: list[FuzzerReport] = []  # crash reports since the last saved input
     for line in output.splitlines():
         if artifact := _ARTIFACT.search(line):
             # libFuzzer writes the offending input before its report (timeout) or after it (crash).
+            # An async finding is followed by libFuzzer's own "fuzz target exited" report before
+            # the input is saved, so the input belongs to every report since the last one saved.
             last_artifact = Path(artifact.group(1)).name
-            if current is not None and current.crash_file is None:
-                current.crash_file = last_artifact
+            for report in unsaved:
+                if report.crash_file is None:
+                    report.crash_file = last_artifact
+            unsaved = []
             continue
         # A per-input libFuzzer timeout = catastrophic backtracking = ReDoS. Its "==N== ERROR:
         # libFuzzer: timeout" line also matches the header pattern, so test for the timeout first.
@@ -187,6 +209,14 @@ def parse_jazzer_output(output: str) -> list[FuzzerReport]:
             kind = "Uncaught Exception" if title.startswith("Uncaught Exception") else title
             current = FuzzerReport(kind, kind in SECURITY_DETECTORS, "", [], None)
             reports.append(current)
+            unsaved.append(current)
+            continue
+        async_finding = _ASYNC_FINDING.match(line)
+        if async_finding:
+            current = FuzzerReport(async_finding.group(1), True, "", [], None)
+            reports.append(current)
+            async_reports.append(current)
+            unsaved.append(current)
             continue
         if current is None:
             continue
@@ -194,7 +224,8 @@ def parse_jazzer_output(output: str) -> list[FuzzerReport]:
             current.frames.append(line.strip())
         elif not current.frames and line.strip():
             current.message += line.strip() + "\n"
-    return reports
+    rejected = {id(r) for r in async_reports if not _from_detector(r)}
+    return [r for r in reports if id(r) not in rejected]
 
 
 def first_target_frame(frames: list[str]) -> str | None:

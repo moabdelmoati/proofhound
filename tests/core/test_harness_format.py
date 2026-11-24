@@ -26,10 +26,11 @@ class WordTokenizer:
         return body + ("<assistant> " if add_generation_prompt else "")
 
 
-def _prompt(module_lines: int) -> str:
+def _prompt(module_lines: int, anchor: str = "") -> str:
+    """`anchor` is e.g. " (line 301 onward)"; without it the prompt names no line of the module."""
     module = "\n".join(f"line{i} x" for i in range(module_lines))
     return (
-        "Generate a harness.\nFunction source (line 1 onward):\n```javascript\nfunction f(a) {}\n```\n"
+        f"Generate a harness.\nFunction source{anchor}:\n```javascript\nfunction f(a) {{}}\n```\n"
         f"Full module source, for understanding imports and exports:\n```javascript\n{module}\n```\n"
         "Harness template to complete:\n```javascript\nmodule.exports.fuzz = function (data) {};\n```"
     )
@@ -39,6 +40,27 @@ def test_short_prompt_is_unchanged():
     tok = WordTokenizer()
     text = _prompt(5)
     assert fmt.fit_user_prompt(tok, text, 1000) == text
+
+
+def test_module_source_is_focused_on_the_lines_the_prompt_names():
+    # Line 301 starts the changed function (lines 301-303); line 451 is an export. Everything
+    # else is dropped before any head/tail cutting.
+    lines = [f"line{i} x" for i in range(500)]
+    lines[300:303] = ["function target(a) {", "  run(a);", "}"]
+    lines[450] = "module.exports = { target };"
+    text = _prompt(0, " (line 301 onward)").replace(
+        "```javascript\n\n```\nHarness", "```javascript\n" + "\n".join(lines) + "\n```\nHarness")
+    fitted = fmt.fit_user_prompt(WordTokenizer(), text, 120)
+    assert "function target(a) {" in fitted and "  run(a);" in fitted
+    assert "module.exports = { target };" in fitted
+    assert "line0 x" not in fitted and "line499 x" not in fitted
+
+
+def test_function_shrink_keeps_the_sink_line():
+    body = "\n".join([*(f"pre{i}" for i in range(100)), f"exec(cmd);  {fmt.SINK_MARK}",
+                      *(f"post{i}" for i in range(100))])
+    kept = fmt._keep_head_tail(body, 20)
+    assert fmt.SINK_MARK in kept and "pre0" in kept and "post99" in kept
 
 
 def test_long_module_source_is_shrunk_keeping_head_tail_and_template():

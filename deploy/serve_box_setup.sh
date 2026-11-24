@@ -57,7 +57,7 @@ cd /root/proofhound
 export PYTHONPATH=/root/proofhound/src
 export HF_HUB_ENABLE_HF_TRANSFER=0
 exec python training/serve/serve_local.py \\
-  --adapter $ADAPTER --base $BASE --device cuda --load-4bit --port 8000
+  --adapter $ADAPTER --base $BASE --device cuda --load-4bit --port 8000 ${PROMPT_BUDGET:+--prompt-budget $PROMPT_BUDGET}
 EOF
 chmod +x /root/run_serve.sh
 tmux kill-session -t serve 2>/dev/null || true

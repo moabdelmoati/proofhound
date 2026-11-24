@@ -28,7 +28,7 @@ _GENERATE_LOCK = threading.Lock()
 DEFAULT_PROMPT_BUDGET = 1536
 
 
-def _load(adapter: str, base: str | None, device: str, load_4bit: bool):
+def _load(adapter: str, base: str | None, device: str, load_4bit: bool, prompt_budget: int | None = None):
     import torch
     from peft import PeftConfig, PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -58,11 +58,15 @@ def _load(adapter: str, base: str | None, device: str, load_4bit: bool):
     if not load_4bit:
         model.to(device)
     model.eval()
+    trained_budget = meta.get("prompt_budget", DEFAULT_PROMPT_BUDGET)
     _STATE.update(
         tok=tok, model=model, name="harness",
-        prompt_budget=meta.get("prompt_budget", DEFAULT_PROMPT_BUDGET),
+        prompt_budget=prompt_budget or trained_budget,
         stop_ids=fmt.stop_token_ids(tok),
     )
+    if prompt_budget and prompt_budget != trained_budget:
+        print(f"NOTE: prompt budget {prompt_budget} overrides the trained {trained_budget}; longer prompts"
+              " than the adapter saw in training (the base model's context is 32K).", flush=True)
     print(f"model ready (prompt budget {_STATE['prompt_budget']} tokens)", flush=True)
 
 
@@ -146,8 +150,12 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--device", default="cpu", choices=["cpu", "cuda"])
     ap.add_argument("--load-4bit", action="store_true", help="4-bit weights (needs bitsandbytes + CUDA).")
+    ap.add_argument("--prompt-budget", type=int, default=None,
+                    help="Prompt tokens to keep (default: the adapter's trained budget, e.g. 1826 for 14B v8). "
+                         "Raise it (e.g. 6144) to stop cutting long modules; prompts are still fitted "
+                         "with the same chat_format.fit_user_prompt.")
     args = ap.parse_args()
-    _load(args.adapter, args.base, args.device, args.load_4bit)
+    _load(args.adapter, args.base, args.device, args.load_4bit, args.prompt_budget)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     print(f"serving OpenAI-compatible endpoint at http://127.0.0.1:{args.port}/v1", flush=True)
     server.serve_forever()

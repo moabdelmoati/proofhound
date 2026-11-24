@@ -119,6 +119,11 @@ def main(argv: list[str] | None = None) -> None:
                     help="Use enriched call chain with arg types and preconditions (default).")
     ap.add_argument("--call-chain-v1", "--no-call-chain-v2", dest="call_chain_v2", action="store_false",
                     help="Use legacy v1 call chain format.")
+    ap.add_argument("--entry-points", action=argparse.BooleanOptionalAction, default=False,
+                    help="Load each target in the sandbox and add the verified access path to the "
+                         "sink function to the prompt (core/analysis/entry_point.py).")
+    ap.add_argument("--runtime-guard", action=argparse.BooleanOptionalAction, default=None,
+                    help="Override sandbox.runtime_guard from the config (default: config value).")
     ap.add_argument("--ground-truth-only", action="store_true",
                     help="Evaluate only each case's ground_truth vulnerability (the real CVE from "
                          "case.yaml), not every SAST finding. The SAST pass over-approximates — it "
@@ -145,6 +150,9 @@ def main(argv: list[str] | None = None) -> None:
     settings.harness.class_seeds = args.class_seeds
     settings.harness.rejection_sampling = args.rejection_sampling
     settings.harness.call_chain_v2 = args.call_chain_v2
+    settings.harness.entry_points = args.entry_points
+    if args.runtime_guard is not None:
+        settings.sandbox.runtime_guard = args.runtime_guard
     missing = [k for k in args.models if k not in settings.models]
     if missing:
         sys.exit(f"unknown model(s) {missing}; available: {', '.join(settings.models)}")

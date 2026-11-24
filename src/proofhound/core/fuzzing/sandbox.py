@@ -4,6 +4,7 @@ Mounts:
   /work/target  the code under test (read-only)
   /work/out     harness, corpus, crash files, coverage (writable)
 The working directory is a tmpfs, so files created by injected commands never reach the host.
+With `runtime_guard` on, every Node process preloads runtime_guard.js (see that file).
 """
 
 import subprocess
@@ -16,6 +17,8 @@ from proofhound.core.config import SandboxSettings
 
 TARGET = "/work/target"
 OUT = "/work/out"
+GUARD_SOURCE = Path(__file__).with_name("runtime_guard.js")
+GUARD_NAME = ".proofhound-guard.js"  # written into the out dir, preloaded via NODE_OPTIONS
 
 # `docker run` exits 1 when it cannot reach the daemon, the same status a failing command gives,
 # so only the message tells the two apart.
@@ -63,6 +66,10 @@ class DockerSandbox:
         """Run `command` in a fresh container. `network=True` is only for installing dependencies."""
         out.mkdir(parents=True, exist_ok=True)
         name = f"proofhound-{uuid.uuid4().hex[:12]}"
+        env: list[str] = []
+        if getattr(self.settings, "runtime_guard", False) and not network:
+            (out / GUARD_NAME).write_text(GUARD_SOURCE.read_text(encoding="utf-8"), encoding="utf-8")
+            env = ["-e", f"NODE_OPTIONS=--require {OUT}/{GUARD_NAME}"]
         args = [
             "docker", "run", "--rm", "--name", name,
             "--network", "bridge" if network else self.settings.network,
@@ -75,6 +82,7 @@ class DockerSandbox:
             "-w", "/tmp",
             "-v", f"{target.resolve()}:{TARGET}:{'rw' if network else 'ro'}",
             "-v", f"{out.resolve()}:{OUT}",
+            *env,
             image or self.settings.image,
             *command,
         ]

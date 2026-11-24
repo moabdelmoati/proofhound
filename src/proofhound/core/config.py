@@ -23,6 +23,9 @@ class HarnessSettings(BaseModel):
     class_seeds: bool = True
     rejection_sampling: bool = False
     call_chain_v2: bool = True
+    # Load the target in the sandbox and state the verified access path to the sink function
+    # (core/analysis/entry_point.py). Off by default so earlier evaluations reproduce unchanged.
+    entry_points: bool = False
 
 
 class SingleAgentSettings(BaseModel):
@@ -35,6 +38,10 @@ class SandboxSettings(BaseModel):
     network: str = "none"
     memory: str = "2g"
     cpus: float = 2
+    # Preload core/fuzzing/runtime_guard.js into every sandboxed Node process: asynchronous target
+    # errors that are not security findings no longer end the run, and EROFS from chmod-style calls
+    # on the read-only target is ignored. Findings are never suppressed. Off = the pre-guard oracle.
+    runtime_guard: bool = True
 
 
 class SastSettings(BaseModel):

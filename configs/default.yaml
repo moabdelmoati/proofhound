@@ -11,6 +11,7 @@ harness:
   small_model_repair_attempts: 2
   large_model_repair_attempts: 2
   use_sast_hints: true        # false = unguided variant for RQ1
+  entry_points: true          # verified access path to the sink in the prompt (compare.py: --entry-points)
 
 single_agent:                 # Term 1: one LLM drives every tool (proofhound scan --agent single)
   model: cli-opus5     # key in `models` below; local-harness for the local model
@@ -21,6 +22,7 @@ sandbox:
   network: none
   memory: 2g
   cpus: 2
+  runtime_guard: true   # see src/proofhound/core/fuzzing/runtime_guard.js; false = pre-guard oracle
 
 sast:
   engine: semgrep
