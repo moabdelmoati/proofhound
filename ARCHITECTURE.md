@@ -35,12 +35,25 @@ vulnerabilities (with a proof-of-crash), separating true bugs from SAST false po
    call chain from an exported API down to the sink — and asks the model for a Jazzer.js harness.
    It validates syntax, loads the harness in the sandbox, and repairs on failure (or samples several
    temperatures with `produce_with_sampling`).
+   - **Entry point** (`core/analysis/entry_point.py` + `export_probe.js`, `--entry-points`): the
+     module is `require`d in the sandbox and every function reachable from its exports is located
+     through V8; the prompt states the verified access path to the sink function
+     (e.g. `target.utils.wfVars.remove(key, callback)`).
+   - **Prompt fitting** (`chat_format.py`, shared by training and serving): over-long prompts keep
+     the functions the prompt names by line plus import/export lines before any head/tail cut.
+   - **Sampling + repair** (`--repair-after K`): after K fresh samples, the remaining attempts
+     repair the best harness so far with `check.repair_feedback` — which functions of the file ran,
+     async errors the target raised, how the class's bug detector fires, and a warning when the
+     harness stubs the sink.
 
 3. **Fuzzer** — `core/fuzzing/` (`fuzzer.py`, `sandbox.py`) + `docker/jazzerjs/`.
    Runs the harness under Jazzer.js inside a locked-down Docker sandbox (`--network none`, read-only
    target, memory/CPU/pid limits), seeded with class-specific inputs from `data/seeds/`. A finding is
    **confirmed** only when a bug detector whose kind matches the finding's class fires and the crash
-   replays.
+   replays. Detector reports raised inside promises/callbacks (`Error: Command Injection`, no
+   `==N==` header) are parsed too. Every Node process preloads `core/fuzzing/runtime_guard.js`
+   (`sandbox.runtime_guard`): asynchronous target errors that are not findings no longer end the
+   run, so the fuzzer gets past input the target rejects; findings still end it.
 
 4. **Reporting** — `core/reporting/sarif.py`.
    Emits `report.json` and `report.sarif`. SARIF uploads into GitHub code scanning (Security tab +
@@ -84,9 +97,11 @@ configs/default.yaml      models, budgets, sandbox limits
 ## The model
 
 `Qwen2.5-Coder-14B-Instruct` + a LoRA adapter, fine-tuned on Claude/Gemini-distilled confirmed
-harnesses (clean train/eval split, pipeline-format prompts). On the benchmark's ground-truth CVEs
-it confirms **63%** — well above the 7B baseline (3.7%) and the frontier models tested through the
-same pipeline (22–37%). See `runs/RESULTS_TABLE.md`.
+harnesses (clean train/eval split, pipeline-format prompts). On the benchmark's ground-truth CVEs,
+re-scored under the corrected oracle, it confirms **78% (21/27)** — on par with Claude 5 (mean 80%)
+and above the other frontier models tested through the same pipeline (30–44%); as originally scored
+it was 63%. See `runs/RESULTS_TABLE.md`. The adapter was trained with a 1826-token prompt budget;
+`serve_local.py --prompt-budget` serves longer prompts (the base model's context is 32K).
 
 ## Deployment
 

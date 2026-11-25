@@ -37,6 +37,11 @@ class LanguageAdapter(ABC):
     def function_hits(self, out: Path, fn: ChangedFunction) -> int | None:
         """Times `fn` ran according to the last coverage report; None if no report."""
 
+    def executed_functions(self, out: Path, root: Path, file: Path) -> list[tuple[str, int, int]] | None:
+        """(name, start line, hits) of every function in `file` that ran, per the last coverage
+        report; None if there is no report. Used to explain a reach failure to the model."""
+        return None
+
     @abstractmethod
     def parse_reports(self, output: str) -> list["FuzzerReport"]:
         """Bug reports in the fuzzer's console output."""

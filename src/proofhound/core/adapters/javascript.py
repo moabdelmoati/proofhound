@@ -145,6 +145,32 @@ class JavaScriptAdapter(LanguageAdapter):
         outermost = min(inside, key=lambda k: starts[k])
         return per_file["f"][outermost]
 
+    def executed_functions(self, out: Path, root: Path, file: Path) -> list[tuple[str, int, int]] | None:
+        report = out / "coverage" / "coverage-final.json"
+        if not report.exists():
+            return None
+        try:
+            data = json.loads(report.read_text(encoding="utf-8"))
+        except ValueError:
+            return None
+        if not isinstance(data, dict):
+            return None
+        per_file = data.get(f"{TARGET}/{file.as_posix()}")
+        if per_file is None:
+            return []
+        # Istanbul names object-literal functions "(anonymous_N)"; use our own names by start line.
+        try:
+            names = {fn.start_line: fn.name for fn in self.functions(file, (root / file).read_bytes())}
+        except OSError:
+            names = {}
+        ran = []
+        for key, meta in per_file["fnMap"].items():
+            hits = per_file["f"].get(key, 0)
+            if hits > 0:
+                line = meta["decl"]["start"]["line"]
+                ran.append((names.get(line, meta.get("name", "<anonymous>")), line, hits))
+        return sorted(ran, key=lambda r: r[1])
+
     def parse_reports(self, output: str) -> list[FuzzerReport]:
         return parse_jazzer_output(output)
 

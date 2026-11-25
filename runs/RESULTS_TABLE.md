@@ -1,6 +1,54 @@
 # ProofHound — Final Results
 
-## 1. Headline: local fine-tuned model vs frontier models (ground-truth CVEs)
+## 0. Update 2026-11-25 — oracle correction (re-scored, no model calls)
+
+Two defects in the confirmation oracle scored real exploits as failures, for every model:
+
+1. **Async findings were not parsed.** A Jazzer bug detector that fires inside a promise or
+   callback prints `Error: Command Injection` (no `==N==` header) and libFuzzer then reports
+   `fuzz target exited`; the parser only read the header form. eslint-fixer's harness (v8) hit
+   `exec('npx eslint --fix jaz_zer')` at the ground-truth sink and was scored a probe failure.
+2. **Ordinary async errors from the target ended the run.** A rejected promise or a throw inside a
+   callback (`driveOrMount is invalid`, `ENOENT index.html`, `exec('')` on an empty seed) happens
+   after the fuzz function returns, so no harness can catch it and Node exits before the fuzzer
+   tries a second input. A preloaded runtime guard (`src/proofhound/core/fuzzing/runtime_guard.js`)
+   now ignores such errors; detector findings still end the run exactly as before.
+
+Every recorded harness of every run was **replayed** under the corrected oracle with
+`scripts/rescore_harnesses.py` (same checks as `--rejection-sampling`: syntax, probe, coverage,
+5 s inline fuzz, then a 30 s FuzzJob for a reached-but-unconfirmed harness). No model was called,
+so prompts and harnesses are byte-identical to the original runs. Artifacts: `runs/rescore-phase0/`.
+
+| Model | Confirmed (as run) | **Confirmed (re-scored)** | Gained | Lost |
+|---|---|---|---|---|
+| **ProofHound 14B v8 (ours)** | 17/27 = 63% | **21/27 = 78%** | angular-http-server, async-git, eslint-fixer, freespace | — |
+| Claude Opus 5 (run 1 / run 2) | 22 / 21 | **22 / 21** (81% / 78%) | — | — |
+| Claude Sonnet 5 (run 1 / run 2) | 22 / 21 | **22 / 21** (81% / 78%) | — | — |
+| GPT-6 | 10 | **12 = 44%** | ffmpeg-sdk, freespace | — |
+| Gemini 3.8 Flash | 10 | **11 = 41%** | ffmpeg-sdk | — |
+| Kimi K3 | 10 | **10 = 37%** | ffmpeg-sdk | curling (fuzzing variance) |
+| DeepSeek V4 Pro | 6 | **8 = 30%** | ffmpeg-sdk, freespace | — |
+
+- Ours vs Claude (mean of 4 runs, 21.5/27 = 80%): **21 vs 21.5 — within Claude's own run-to-run
+  variance (±1)**. The earlier 4–5 case gap was mostly the oracle, not the model.
+- Every new confirmation was checked by hand: the detector fired at the case's ground-truth sink
+  (freespace `index.js:51`, eslint-fixer `index.js:24`, async-git via `lib/reset/index.js:11`,
+  ffmpeg-sdk `index.js:9`) or, for angular-http-server, on the same `fs.stat` call where Claude
+  Sonnet 5's harness was confirmed in the original run.
+- The one loss (Kimi, curling) is fuzzing variance: the original confirmation came from a 5 s
+  inline fuzz that did not hit again; its error path is synchronous and untouched by the guard.
+  Treat every number as ±1 case.
+- Why ours gained more than Claude: v8 writes `try { target.f(x) } catch {}` around promise-returning
+  calls (only 8% of its training harnesses handle promises), so it was hit hardest by defect 2.
+  Claude usually writes `.catch(() => {})`.
+- Ablation (v8, all 27 replayed with the parser fix but the runtime guard off,
+  `runs/rescore-phase0-noguard/`): **17/27 — no gain**. The two fixes only work together: without
+  the guard, eslint-fixer is a race between its finding and an ordinary rejection
+  (`Command failed: npx eslint --fix ...`) — it confirmed in one of two replays — and freespace,
+  angular-http-server, async-git never get past the first rejected input. With the guard but the
+  old parser, eslint-fixer's finding (printed in the async form) would still be missed.
+
+## 1. Headline (as originally run, 2026-10-31 / 2026-11-21): local fine-tuned model vs frontier models (ground-truth CVEs)
 
 All models evaluated on the **same 27 benchmark ground-truth vulnerabilities**, under
 **identical conditions** (same prompt, same Docker fuzzing environment, same flags:

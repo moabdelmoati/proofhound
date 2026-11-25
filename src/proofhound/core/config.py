@@ -26,6 +26,9 @@ class HarnessSettings(BaseModel):
     # Load the target in the sandbox and state the verified access path to the sink function
     # (core/analysis/entry_point.py). Off by default so earlier evaluations reproduce unchanged.
     entry_points: bool = False
+    # Rejection sampling: after this many fresh samples, the remaining attempts repair the best
+    # harness so far with its failure feedback. 0 = plain sampling (every attempt independent).
+    sampling_repair_after: int = 0
 
 
 class SingleAgentSettings(BaseModel):

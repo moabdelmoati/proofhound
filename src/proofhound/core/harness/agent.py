@@ -1,5 +1,6 @@
 """Generate and execution-check Jazzer.js harnesses for SAST findings."""
 
+import dataclasses
 import re
 from pathlib import Path
 
@@ -10,7 +11,7 @@ from proofhound.core.config import HarnessSettings
 from proofhound.core.datalog.logger import AttemptLogger, AttemptRecord, case_id, case_split
 from proofhound.core.fuzzing.sandbox import DockerSandbox
 from proofhound.core.fuzzing.seeds import seed_corpus
-from proofhound.core.harness.check import HarnessCheck, check_harness
+from proofhound.core.harness.check import HarnessCheck, check_harness, repair_feedback, stubbed_sink
 from proofhound.core.llm.client import Completion, LLMClient
 from proofhound.core.models import Finding, Harness
 
@@ -148,15 +149,23 @@ class HarnessAgent:
                 )
             if not problem:
                 previous_code, previous_check = code, check
-            previous_error = f"{check.failed_stage}: {check.error}"
+                previous_error = repair_feedback(check, finding.vuln_class, code)
+            else:
+                previous_error = f"{check.failed_stage}: {check.error}"
 
         return None
 
     def produce_with_sampling(
         self, finding: Finding, target: Path, out: Path, temps: list[float] | None = None,
     ) -> Harness | None:
-        """Generate up to 5 harnesses across temperatures. Stop on first confirmed crash.
-        Keep the best reached outcome if none confirms."""
+        """Generate up to len(temps) harnesses across temperatures; stop on the first confirmed
+        crash and keep the best outcome otherwise.
+
+        With settings.sampling_repair_after = k > 0, every attempt after the first k is a repair:
+        the model gets the most recent harness at the best stage so far and why it failed
+        (check.repair_feedback), within the same attempt budget. A repair that returns the harness
+        unchanged is not re-run and the next attempt samples afresh. k = 0 is plain rejection
+        sampling. Among harnesses at the same stage, one that does not stub the sink is kept."""
         if temps is None:
             temps = [0.1, 0.3, 0.5, 0.7, 0.9]
 
@@ -166,26 +175,42 @@ class HarnessAgent:
         prompt = self._prepare(finding, target, out)
         if prompt is None:
             return None
+        repair_after = int(getattr(self.settings, "sampling_repair_after", 0) or 0)
 
         orig_temp = getattr(getattr(self.client, "cfg", None), "temperature", None)
         best_harness: Harness | None = None
-        best_rank = -1
+        best_key = (-1, True)  # (stage rank, sink not stubbed); a reply with no harness never wins
         best_code = ""
-        best_check = HarnessCheck()
-        best_attempt = 1
+        repair_rank, repair_code, repair_check = -1, "", None  # latest harness at the best stage
+        skip_repair = False
 
         try:
             for attempt_idx, temp in enumerate(temps, 1):
                 if hasattr(self.client, "cfg"):
                     self.client.cfg.temperature = temp
 
-                completion = self.client.complete(SYSTEM_PROMPT, prompt)
+                repairing = (
+                    repair_after > 0 and attempt_idx > repair_after
+                    and repair_check is not None and not skip_repair
+                )
+                skip_repair = False
+                full_prompt = prompt
+                if repairing:
+                    feedback = repair_feedback(repair_check, finding.vuln_class, repair_code)
+                    full_prompt = repair_prompt(prompt, repair_code, feedback)
+
+                completion = self.client.complete(SYSTEM_PROMPT, full_prompt)
                 self.tokens_used += completion.tokens_used
                 code = extract_harness_code(completion.text)
 
                 problem = reply_problem(completion, code)
                 if problem:
                     check = HarnessCheck(failed_stage="no_harness", error=problem)
+                elif repairing and code.strip() == repair_code.strip():
+                    check = dataclasses.replace(
+                        repair_check, error="The reply returned the previous harness unchanged. " + repair_check.error,
+                    )
+                    skip_repair = True
                 else:
                     (out / "harness.js").write_text(code, encoding="utf-8")
                     check = check_harness(
@@ -198,7 +223,7 @@ class HarnessAgent:
                 self.logger.log(AttemptRecord(
                     case=case_id(target), split=case_split(target), finding_id=finding.id,
                     vuln_class=finding.vuln_class, attempt=attempt_idx, model=self.model,
-                    prompt_version=PROMPT_VERSION, prompt=prompt, output=code,
+                    prompt_version=PROMPT_VERSION, prompt=full_prompt, output=code,
                     syntax_ok=check.syntax_ok, loaded=check.loaded, reached=check.reached,
                     coverage_gain=check.reached, crash_confirmed=check.confirmed,
                     failed_stage=check.failed_stage,
@@ -210,30 +235,18 @@ class HarnessAgent:
                 if check.sandbox_error is not None:
                     raise check.sandbox_error
 
-                # Rank: confirmed (4) > reached (3) > loaded (2) > syntax_ok (1)
-                if check.confirmed:
-                    rank = 4
-                elif check.reached:
-                    rank = 3
-                elif check.loaded:
-                    rank = 2
-                elif check.syntax_ok:
-                    rank = 1
-                elif not problem:
-                    rank = 0
-                else:
-                    rank = -1
-
-                if rank > best_rank:
-                    best_rank = rank
+                rank = stage_rank(check, problem)
+                key = (rank, stubbed_sink(code, finding.vuln_class) is None)
+                if key > best_key:
+                    best_key = key
                     best_code = code
-                    best_check = check
-                    best_attempt = attempt_idx
                     best_harness = Harness(
                         finding_id=finding.id, code=code, attempts=attempt_idx,
                         compiled=check.syntax_ok, reached_target=check.reached,
                         confirmed=check.confirmed, produced_by="large",
                     )
+                if not problem and rank >= repair_rank:
+                    repair_rank, repair_code, repair_check = rank, code, check
 
                 # Short-circuit if a crash is confirmed
                 if check.confirmed:
@@ -247,6 +260,19 @@ class HarnessAgent:
             (out / "harness.js").write_text(best_code, encoding="utf-8")
 
         return best_harness
+
+
+def stage_rank(check: HarnessCheck, problem: str = "") -> int:
+    """confirmed 4 > reached 3 > loaded 2 > syntax ok 1 > ran but failed syntax 0 > no harness -1."""
+    if check.confirmed:
+        return 4
+    if check.reached:
+        return 3
+    if check.loaded:
+        return 2
+    if check.syntax_ok:
+        return 1
+    return -1 if problem else 0
 
 
 SINK_MARK = "// <-- SAST sink"

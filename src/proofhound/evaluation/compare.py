@@ -122,6 +122,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--entry-points", action=argparse.BooleanOptionalAction, default=False,
                     help="Load each target in the sandbox and add the verified access path to the "
                          "sink function to the prompt (core/analysis/entry_point.py).")
+    ap.add_argument("--repair-after", type=int, default=0, metavar="K",
+                    help="With --rejection-sampling: after K fresh samples, the remaining attempts "
+                         "repair the best harness so far with its failure feedback (0 = off).")
     ap.add_argument("--runtime-guard", action=argparse.BooleanOptionalAction, default=None,
                     help="Override sandbox.runtime_guard from the config (default: config value).")
     ap.add_argument("--ground-truth-only", action="store_true",
@@ -151,6 +154,7 @@ def main(argv: list[str] | None = None) -> None:
     settings.harness.rejection_sampling = args.rejection_sampling
     settings.harness.call_chain_v2 = args.call_chain_v2
     settings.harness.entry_points = args.entry_points
+    settings.harness.sampling_repair_after = args.repair_after
     if args.runtime_guard is not None:
         settings.sandbox.runtime_guard = args.runtime_guard
     missing = [k for k in args.models if k not in settings.models]
