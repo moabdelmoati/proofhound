@@ -48,6 +48,49 @@ so prompts and harnesses are byte-identical to the original runs. Artifacts: `ru
   angular-http-server, async-git never get past the first rejected input. With the guard but the
   old parser, eslint-fixer's finding (printed in the async form) would still be missed.
 
+## 0b. Claude 5 under the Phase 0–2 pipeline (2026-11-25) — ProofHound v8 still to run
+
+New pipeline: corrected oracle + runtime guard (Phase 0), verified entry point in the prompt
+(`--entry-points`, Phase 1), and sampling with repair after 2 fresh samples (`--repair-after 2`,
+Phase 2). Flags: `--ground-truth-only --class-seeds --rejection-sampling --call-chain-v2
+--entry-points --repair-after 2`. Same 27 findings, same local Docker oracle. Claude 5 via the
+Claude Code CLI at `effort: low`, as before. **v8 has not been run under these flags yet** (needs a
+GPU, `briefs/phase12_gpu_eval.md`); until it is, compare v8 only against section 0.
+
+| Model | Section 0 (old prompts, re-scored) | **Phase 0–2 pipeline** | Gained | Lost |
+|---|---|---|---|---|
+| Claude Sonnet 5 | 22 / 21 | **25/27 = 93%** | api-proxy, buns, connection-tester (+ diskstats vs run 2) | — |
+| Claude Opus 5 | 22 / 21 | **22/27 = 81%** (2 safeguard refusals: connection-tester, curljs) | freespace (vs run 1); @vivaxy-here, codecov, command-exists (vs run 2) | curljs, connection-tester — both refused by safeguards this run |
+| ProofHound 14B v8 | 21/27 | *pending GPU run* | | |
+
+- Fairness, verified from the attempt logs: the first prompt is byte-identical across Sonnet and
+  Opus for every finding both ran (25/25); all 27 prompts carry a verified entry point; the
+  finding set equals section 0's (Opus is missing only its 2 refused findings, scored as failures).
+- Where the gains came from: all four of Sonnet's newly confirmed cases were confirmed in a
+  **repair** attempt (attempts 3–5, which carry the failed harness and its feedback); Opus had one
+  repair confirmation (eslint-fixer). No confirmation came only from the follow-up 30 s FuzzJob.
+- buns — failed by every model in every earlier run — is now confirmed by Sonnet at the ground-truth
+  sink (`lib/index.js:678`, `execSync('npm i --save-dev jaz_zer')`), through the entry point
+  `target.install` that the regex-based call chain could not find. api-proxy was confirmed on
+  `path.join` in `lib/static.js:10`, the same location as Opus's confirmation in the original run.
+- Still failed by both: aaptjs (now reached by both — the runtime guard removed its EROFS load
+  failure — but not confirmed) and dns-sync: shelljs's synchronous `exec` writes the command into a
+  temp script and runs `node <script>` (`node_modules/shelljs/src/exec.js:45-62`), so the real
+  `child_process.exec(cmd)` happens in a child Node process without Jazzer's hooks; the fuzzed
+  process only ever calls exec with `node /tmp/...`. No model can confirm it with this oracle.
+- Ablation (Sonnet 5, `runs/gt-cli-sonnet5-p1-ep/`): entry points **without** repair → **21/27**,
+  the same as section 0 (22 / 21); entry points **with** repair → 25/27. For Claude the whole gain
+  is the repair loop: it already finds the right entry point from the full module source. The
+  entry point targets the failure mode Claude does not have — v8's prompts were cut to 1826 tokens,
+  which is why it called `alfred.storage.remove` and `codecov(input)` — so its effect has to be
+  measured on v8 itself.
+
+| Sonnet 5 configuration | Confirmed |
+|---|---|
+| Section 0 (corrected oracle, old prompts) | 22 / 21 |
+| + verified entry points | 21 |
+| + verified entry points + repair after 2 | **25** |
+
 ## 1. Headline (as originally run, 2026-10-31 / 2026-11-21): local fine-tuned model vs frontier models (ground-truth CVEs)
 
 All models evaluated on the **same 27 benchmark ground-truth vulnerabilities**, under
