@@ -1,0 +1,555 @@
+{
+  "description": "Held-out cases: package unseen in training/data/harness_train_v6.jsonl and benchmark/cases; ground truth command-injection or path-traversal; the analyzer finds the ground-truth sink. Built by scripts/make_heldout.py.",
+  "cases": [
+    {
+      "id": "basic-static_2.0.2",
+      "dir": "basic-static_2.0.2",
+      "class": "path-traversal",
+      "sink": "basic-static.js:121:21",
+      "finding_id": "4b26775d0a"
+    },
+    {
+      "id": "canvas-designer_1.2.1",
+      "dir": "canvas-designer_1.2.1",
+      "class": "path-traversal",
+      "sink": "server.js:36:8",
+      "finding_id": "01ab8aafe0"
+    },
+    {
+      "id": "easy-node-server_1.2.1",
+      "dir": "easy-node-server_1.2.1",
+      "class": "path-traversal",
+      "sink": "index.js:49:16",
+      "finding_id": "4b50d5a89c"
+    },
+    {
+      "id": "express-blinker_0.0.6",
+      "dir": "express-blinker_0.0.6",
+      "class": "path-traversal",
+      "sink": "index.js:181:28",
+      "finding_id": "5435a76e8a"
+    },
+    {
+      "id": "fast-http_0.1.3",
+      "dir": "fast-http_0.1.3",
+      "class": "path-traversal",
+      "sink": "index.js:35:16",
+      "finding_id": "f5bd2026fd"
+    },
+    {
+      "id": "fbr-client_1.0.3",
+      "dir": "fbr-client_1.0.3",
+      "class": "path-traversal",
+      "sink": "server.js:53:12",
+      "finding_id": "41ce61c874"
+    },
+    {
+      "id": "gamebutler_1.0.4",
+      "dir": "gamebutler_1.0.4",
+      "class": "path-traversal",
+      "sink": "build/gamebutler.js:69:43",
+      "finding_id": "67ffad8983"
+    },
+    {
+      "id": "getstats_1.0.6",
+      "dir": "getstats_1.0.6",
+      "class": "path-traversal",
+      "sink": "server.js:37:12",
+      "finding_id": "ace49702d7"
+    },
+    {
+      "id": "gfm-srv_1.1.2",
+      "dir": "gfm-srv_1.1.2",
+      "class": "path-traversal",
+      "sink": "lib/server.js:65:12",
+      "finding_id": "44b99515e4"
+    },
+    {
+      "id": "git-add-remote_1.0.0",
+      "dir": "git-add-remote_1.0.0",
+      "class": "command-injection",
+      "sink": "index.js:21:8",
+      "finding_id": "a524fc0292"
+    },
+    {
+      "id": "git-dummy-commit_1.3.0",
+      "dir": "git-dummy-commit_1.3.0",
+      "class": "command-injection",
+      "sink": "index.js:37:8",
+      "finding_id": "c13490bd98"
+    },
+    {
+      "id": "git-lib_1.6.0",
+      "dir": "git-lib_1.6.0",
+      "class": "command-injection",
+      "sink": "git.js:13:9",
+      "finding_id": "a5998ca52f"
+    },
+    {
+      "id": "git_0.1.5",
+      "dir": "git_0.1.5",
+      "class": "command-injection",
+      "sink": "lib/git/git.js:232:3",
+      "finding_id": "26501d37ed"
+    },
+    {
+      "id": "giting_0.0.7",
+      "dir": "giting_0.0.7",
+      "class": "command-injection",
+      "sink": "lib/git.js:223:8",
+      "finding_id": "8d2dd79368"
+    },
+    {
+      "id": "gm_1.20.0",
+      "dir": "gm_1.20.0",
+      "class": "command-injection",
+      "sink": "lib/compare.js:72:5",
+      "finding_id": "95303fcd82"
+    },
+    {
+      "id": "hangersteak_0.2.2",
+      "dir": "hangersteak_0.2.2",
+      "class": "path-traversal",
+      "sink": "lib/hangersteak.js:61:23",
+      "finding_id": "22dba3333b"
+    },
+    {
+      "id": "hftp_0.0.6",
+      "dir": "hftp_0.0.6",
+      "class": "path-traversal",
+      "sink": "lib/static_server.js:91:16",
+      "finding_id": "efc924cf8f"
+    },
+    {
+      "id": "hostr_2.0.0",
+      "dir": "hostr_2.0.0",
+      "class": "path-traversal",
+      "sink": "lib/routes/static.js:56:27",
+      "finding_id": "0f4185d63c"
+    },
+    {
+      "id": "hot-formula-parser_3.0.0",
+      "dir": "hot-formula-parser_3.0.0",
+      "class": "command-injection",
+      "sink": "lib/grammar-parser/grammar-parser.js:258:31",
+      "finding_id": "49b92633c5"
+    },
+    {
+      "id": "kill-by-port_0.0.1",
+      "dir": "kill-by-port_0.0.1",
+      "class": "command-injection",
+      "sink": "index.js:8:17",
+      "finding_id": "422957473f"
+    },
+    {
+      "id": "kill-port-process_0.0.1",
+      "dir": "kill-port-process_0.0.1",
+      "class": "command-injection",
+      "sink": "src/index.js:44:4",
+      "finding_id": "d5e7995587"
+    },
+    {
+      "id": "killing_1.0.6",
+      "dir": "killing_1.0.6",
+      "class": "command-injection",
+      "sink": "lib/killing.js:35:7",
+      "finding_id": "a96dc71fac"
+    },
+    {
+      "id": "lsof_0.1.0",
+      "dir": "lsof_0.1.0",
+      "class": "command-injection",
+      "sink": "lib/lsof.js:37:8",
+      "finding_id": "b474b63fa5"
+    },
+    {
+      "id": "mcstatic_0.0.20",
+      "dir": "mcstatic_0.0.20",
+      "class": "path-traversal",
+      "sink": "lib/responseHandlers.js:23:21",
+      "finding_id": "d6451cd644"
+    },
+    {
+      "id": "my-sn_1.0.1",
+      "dir": "my-sn_1.0.1",
+      "class": "path-traversal",
+      "sink": "server.js:41:7",
+      "finding_id": "6178faff9e"
+    },
+    {
+      "id": "nitro-server_1.3.3",
+      "dir": "nitro-server_1.3.3",
+      "class": "path-traversal",
+      "sink": "server.js:148:10",
+      "finding_id": "39a9635a87"
+    },
+    {
+      "id": "node-df_0.1.4",
+      "dir": "node-df_0.1.4",
+      "class": "command-injection",
+      "sink": "lib/index.js:41:5",
+      "finding_id": "20dd8b01b5"
+    },
+    {
+      "id": "node-mpv_0.12.2",
+      "dir": "node-mpv_0.12.2",
+      "class": "command-injection",
+      "sink": "lib/mpv/mpv.js:45:16",
+      "finding_id": "db33ccd219"
+    },
+    {
+      "id": "node-simple-router_0.10.0",
+      "dir": "node-simple-router_0.10.0",
+      "class": "path-traversal",
+      "sink": "lib/router.js:757:27",
+      "finding_id": "aa3533ac60"
+    },
+    {
+      "id": "node-unrar_0.1.0",
+      "dir": "node-unrar_0.1.0",
+      "class": "command-injection",
+      "sink": "lib/index.js:23:3",
+      "finding_id": "30442cd96f"
+    },
+    {
+      "id": "npm-help_1.0.0",
+      "dir": "npm-help_1.0.0",
+      "class": "command-injection",
+      "sink": "index.js:13:22",
+      "finding_id": "59747109ba"
+    },
+    {
+      "id": "pidusage_1.0.0",
+      "dir": "pidusage_1.0.0",
+      "class": "command-injection",
+      "sink": "lib/stats.js:108:5",
+      "finding_id": "4d5b69ca1d"
+    },
+    {
+      "id": "ritp_1.0.5",
+      "dir": "ritp_1.0.5",
+      "class": "path-traversal",
+      "sink": "index.js:53:37",
+      "finding_id": "407dcf4871"
+    },
+    {
+      "id": "roar-pidusage_1.1.6",
+      "dir": "roar-pidusage_1.1.6",
+      "class": "command-injection",
+      "sink": "lib/stats.js:103:5",
+      "finding_id": "4c505e7bca"
+    },
+    {
+      "id": "rtcmulticonnection-client_1.0.5",
+      "dir": "rtcmulticonnection-client_1.0.5",
+      "class": "path-traversal",
+      "sink": "server.js:30:12",
+      "finding_id": "383dab7d46"
+    },
+    {
+      "id": "run-this-place_1.0.2",
+      "dir": "run-this-place_1.0.2",
+      "class": "path-traversal",
+      "sink": "index.js:53:37",
+      "finding_id": "407dcf4871"
+    },
+    {
+      "id": "shit-server_1.0.0",
+      "dir": "shit-server_1.0.0",
+      "class": "path-traversal",
+      "sink": "index.js:76:8",
+      "finding_id": "5b0b3dcfb0"
+    },
+    {
+      "id": "static-server-gx_1.2.1",
+      "dir": "static-server-gx_1.2.1",
+      "class": "path-traversal",
+      "sink": "server.js:7:9",
+      "finding_id": "23eef8c329"
+    },
+    {
+      "id": "statichttpserver_0.9.7",
+      "dir": "statichttpserver_0.9.7",
+      "class": "path-traversal",
+      "sink": "lib/middleware/respond.js:28:7",
+      "finding_id": "725a529765"
+    },
+    {
+      "id": "stattic_0.2.3",
+      "dir": "stattic_0.2.3",
+      "class": "path-traversal",
+      "sink": "index.js:117:23",
+      "finding_id": "b209d2900e"
+    },
+    {
+      "id": "strider-git_1.0.3",
+      "dir": "strider-git_1.0.3",
+      "class": "command-injection",
+      "sink": "lib/index.js:151:5",
+      "finding_id": "3bdeada282"
+    },
+    {
+      "id": "theme-core_0.2.5",
+      "dir": "theme-core_0.2.5",
+      "class": "command-injection",
+      "sink": "lib/utils.js:16:17",
+      "finding_id": "1ca723c10d"
+    },
+    {
+      "id": "tinyserver_0.1.1",
+      "dir": "tinyserver_0.1.1",
+      "class": "path-traversal",
+      "sink": "lib/main.js:52:9",
+      "finding_id": "1eaa16e322"
+    },
+    {
+      "id": "whereis_0.4.0",
+      "dir": "whereis_0.4.0",
+      "class": "command-injection",
+      "sink": "index.js:4:6",
+      "finding_id": "dbb1ba5b6e"
+    },
+    {
+      "id": "wintiwebdev_1.0.0",
+      "dir": "wintiwebdev_1.0.0",
+      "class": "path-traversal",
+      "sink": "app.js:16:6",
+      "finding_id": "e0d9beb14c"
+    },
+    {
+      "id": "wrlc_0.2.5",
+      "dir": "wrlc_0.2.5",
+      "class": "path-traversal",
+      "sink": "index.js:26:25",
+      "finding_id": "79fae5efbf"
+    },
+    {
+      "id": "zhanglina_1.0.0",
+      "dir": "zhanglina_1.0.0",
+      "class": "path-traversal",
+      "sink": "index.js:10:8",
+      "finding_id": "0218ac6a80"
+    },
+    {
+      "id": "zwserver_0.1.1",
+      "dir": "zwserver_0.1.1",
+      "class": "path-traversal",
+      "sink": "server.js:32:6",
+      "finding_id": "9d70dfeef7"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "22lixian_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "caihong_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "cuciuci_1.1.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "cypserver_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "dcdcdcdcdc_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "ex-http-frame_1.0.2",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "exxxxxxxxxxx_1.0.2",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "fast-http-cli_0.0.8",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "file-static-server_1.0.2",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "gaoxuyan_1.1.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "get-npm-package-version_1.0.6",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "git-parse_1.0.4",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "goserv_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "gry_5.0.8",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "hdsdhhksjd_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "http-file-server_0.2.6",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "http-live-simulator_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "infraserver_0.0.1",
+      "reason": "analyzer error: TypeError"
+    },
+    {
+      "id": "killport_1.0.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "lihuini_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "looppake_3.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "myprolyz_1.1.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "myserve111_1.1.2",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "node-http-server_8.1.2",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "node-key-sender_1.0.11",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "node-static-webserver_0.0.1",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "npm-git-publish_0.2.4-beta",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "pdfinfojs_0.3.6",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "peiserver_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "ps-visitor_0.0.2",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "public_0.1.2",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "rollup-plugin-server_0.7.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "serverhuwenhui_1.1.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "serverlyj333_1.1.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "serversyysyy_1.1.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "serveryztyzt_1.4.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "shenliru3_1.3.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "songcaihong_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "total.js_3.4.6",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "uekw1511server_1.0.1",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "ussasasa_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "vboxmanage.js_1.0.6",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "wangguojing123_1.3.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "welcomyzt_1.1.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "wenluhong111_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "wenluhong1_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "xbhxbh_1.1.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "yjmyjmyjm_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "yxxserver_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "yyooopack_3.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "yzt_1.4.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "zs123_1.0.0",
+      "reason": "dependencies not installed"
+    },
+    {
+      "id": "zxyserver_1.0.0",
+      "reason": "dependencies not installed"
+    }
+  ]
+}

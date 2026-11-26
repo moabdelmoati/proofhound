@@ -87,7 +87,8 @@ src/proofhound/
   single_agent/ multi_agent/   the two run modes
   evaluation/             compare.py — benchmark evaluation + --ground-truth-only
 
-benchmark/cases/          held-out eval set (one ground_truth CVE per case + exploit test)
+benchmark/cases/          eval set (one ground_truth CVE per case + exploit test)
+benchmark/heldout.json    held-out eval set: packages never seen in training (scripts/make_heldout.py)
 training/                 data builders, the model fine-tuning notebooks, the inference server
 data/seeds/               class-aware fuzzer seed corpora
 docker/jazzerjs/          the fuzzing sandbox image
@@ -99,7 +100,9 @@ configs/default.yaml      models, budgets, sandbox limits
 ## The model
 
 `Qwen2.5-Coder-14B-Instruct` + a LoRA adapter, fine-tuned on Claude/Gemini-distilled confirmed
-harnesses (clean train/eval split, pipeline-format prompts). On the benchmark's ground-truth CVEs,
+harnesses (pipeline-format prompts). Note: 13 of the 27 benchmark ground-truth cases were also in
+the v8 training data (a split-check bug, fixed in scripts/build_training_v6.py); results are
+reported on the clean subset and on a separate held-out set too. On the benchmark's ground-truth CVEs,
 re-scored under the corrected oracle, it confirms **85% (23/27)** — on par with Claude 5 (mean 86%
 under the same pipeline) and ~1.6x the best other frontier model (GPT-6, 52%); as originally scored
 it was 63%. See `runs/RESULTS_TABLE.md`. The adapter was trained with a 1826-token prompt budget;

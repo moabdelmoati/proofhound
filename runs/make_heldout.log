@@ -1,0 +1,63 @@
+  kept basic-static_2.0.2 [path-traversal] basic-static.js:121:21
+  kept canvas-designer_1.2.1 [path-traversal] server.js:36:8
+  kept easy-node-server_1.2.1 [path-traversal] index.js:49:16
+  kept express-blinker_0.0.6 [path-traversal] index.js:181:28
+  kept fast-http_0.1.3 [path-traversal] index.js:35:16
+  kept fbr-client_1.0.3 [path-traversal] server.js:53:12
+  kept gamebutler_1.0.4 [path-traversal] build/gamebutler.js:69:43
+  kept getstats_1.0.6 [path-traversal] server.js:37:12
+  kept gfm-srv_1.1.2 [path-traversal] lib/server.js:65:12
+  kept git-add-remote_1.0.0 [command-injection] index.js:21:8
+  kept git-dummy-commit_1.3.0 [command-injection] index.js:37:8
+  kept git-lib_1.6.0 [command-injection] git.js:13:9
+  kept git_0.1.5 [command-injection] lib/git/git.js:232:3
+  kept giting_0.0.7 [command-injection] lib/git.js:223:8
+  kept gm_1.20.0 [command-injection] lib/compare.js:72:5
+  kept hangersteak_0.2.2 [path-traversal] lib/hangersteak.js:61:23
+  kept hftp_0.0.6 [path-traversal] lib/static_server.js:91:16
+  kept hostr_2.0.0 [path-traversal] lib/routes/static.js:56:27
+  kept hot-formula-parser_3.0.0 [command-injection] lib/grammar-parser/grammar-parser.js:258:31
+Exception in thread Thread-187 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\mahme\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\mahme\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mahme\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1615, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb7 in position 4330: invalid start byte
+  kept kill-by-port_0.0.1 [command-injection] index.js:8:17
+  kept kill-port-process_0.0.1 [command-injection] src/index.js:44:4
+  kept killing_1.0.6 [command-injection] lib/killing.js:35:7
+  kept lsof_0.1.0 [command-injection] lib/lsof.js:37:8
+  kept mcstatic_0.0.20 [path-traversal] lib/responseHandlers.js:23:21
+  kept my-sn_1.0.1 [path-traversal] server.js:41:7
+  kept nitro-server_1.3.3 [path-traversal] server.js:148:10
+  kept node-df_0.1.4 [command-injection] lib/index.js:41:5
+  kept node-mpv_0.12.2 [command-injection] lib/mpv/mpv.js:45:16
+  kept node-simple-router_0.10.0 [path-traversal] lib/router.js:757:27
+  kept node-unrar_0.1.0 [command-injection] lib/index.js:23:3
+  kept npm-help_1.0.0 [command-injection] index.js:13:22
+  kept pidusage_1.0.0 [command-injection] lib/stats.js:108:5
+  kept ritp_1.0.5 [path-traversal] index.js:53:37
+  kept roar-pidusage_1.1.6 [command-injection] lib/stats.js:103:5
+  kept rtcmulticonnection-client_1.0.5 [path-traversal] server.js:30:12
+  kept run-this-place_1.0.2 [path-traversal] index.js:53:37
+  kept shit-server_1.0.0 [path-traversal] index.js:76:8
+  kept static-server-gx_1.2.1 [path-traversal] server.js:7:9
+  kept statichttpserver_0.9.7 [path-traversal] lib/middleware/respond.js:28:7
+  kept stattic_0.2.3 [path-traversal] index.js:117:23
+  kept strider-git_1.0.3 [command-injection] lib/index.js:151:5
+  kept theme-core_0.2.5 [command-injection] lib/utils.js:16:17
+  kept tinyserver_0.1.1 [path-traversal] lib/main.js:52:9
+  kept whereis_0.4.0 [command-injection] index.js:4:6
+  kept wintiwebdev_1.0.0 [path-traversal] app.js:16:6
+  kept wrlc_0.2.5 [path-traversal] index.js:26:25
+  kept zhanglina_1.0.0 [path-traversal] index.js:10:8
+  kept zwserver_0.1.1 [path-traversal] server.js:32:6
+
+kept 48 {'command-injection': 20, 'path-traversal': 28}, dropped 53 -> benchmark\heldout.json, benchmark\heldout/

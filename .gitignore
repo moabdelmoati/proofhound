@@ -46,3 +46,6 @@ scratch/
 deploy/.demo_instance
 
 benchmark/demo-case/
+
+# Held-out benchmark: junctions into training/cases (manifest benchmark/heldout.json is tracked)
+benchmark/heldout/

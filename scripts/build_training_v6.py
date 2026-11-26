@@ -45,10 +45,18 @@ EVAL_LOGS = [
 
 
 def case_split(case):
-    for root in (TRAIN_CASES, BENCH_CASES):
-        m = root / case / "case.yaml"
-        if m.is_file():
-            return yaml.safe_load(m.read_text(encoding="utf-8")).get("split")
+    """'eval' for any case that is in the benchmark, whatever its training/cases copy says.
+
+    20 cases exist in both trees, with split: train in training/cases (another commit) and
+    split: eval in benchmark/cases. Checking training/cases first let 13 benchmark cases into
+    the v8 training set (9 with the exact evaluated finding); see runs/RESULTS_TABLE.md.
+    A case is also eval when its package is in the benchmark under another version."""
+    package = case.rsplit("_", 1)[0]
+    if (BENCH_CASES / case).is_dir() or any(p.name.rsplit("_", 1)[0] == package for p in BENCH_CASES.iterdir()):
+        return "eval"
+    m = TRAIN_CASES / case / "case.yaml"
+    if m.is_file():
+        return yaml.safe_load(m.read_text(encoding="utf-8")).get("split")
     return None
 
 
