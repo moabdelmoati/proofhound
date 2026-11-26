@@ -90,13 +90,13 @@ class PythonAdapter(LanguageAdapter):
     def harness_template(self, module: str = "TARGET_MODULE") -> str:
         return HARNESS_TEMPLATE.replace("{module}", module)
 
-    def fuzz_command(self, time_s: int) -> list[str]:
+    def fuzz_command(self, time_s: int, vuln_class: str | None = None) -> list[str]:
         raise NotImplementedError("Atheris fuzzing is implemented in Term 2.")
 
-    def replay_command(self, inputs: str) -> list[str]:
+    def replay_command(self, inputs: str, vuln_class: str | None = None) -> list[str]:
         raise NotImplementedError("Atheris fuzzing is implemented in Term 2.")
 
-    def coverage_command(self, inputs: str) -> list[str]:
+    def coverage_command(self, inputs: str, vuln_class: str | None = None) -> list[str]:
         raise NotImplementedError("Atheris fuzzing is implemented in Term 2.")
 
     def function_hits(self, out: Path, fn: ChangedFunction) -> int | None:

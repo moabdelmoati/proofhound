@@ -45,6 +45,9 @@ class SandboxSettings(BaseModel):
     # errors that are not security findings no longer end the run, and EROFS from chmod-style calls
     # on the read-only target is ignored. Findings are never suppressed. Off = the pre-guard oracle.
     runtime_guard: bool = True
+    # Run only the Jazzer bug detector of the finding's class (JavaScriptAdapter.focus_detectors).
+    # Another class's detector never confirms the finding but ends the run first. Off = all on.
+    class_detectors_only: bool = True
 
 
 class SastSettings(BaseModel):

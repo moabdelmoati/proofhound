@@ -57,7 +57,7 @@ class FuzzerAgent(Agent[FuzzJob, FuzzOutcome]):
         if self.class_seeds and data.finding.vuln_class:
             seed_corpus(corpus, data.finding.vuln_class)
         result = self.sandbox.run(
-            self.adapter.fuzz_command(data.time_s), data.target, data.out,
+            self.adapter.fuzz_command(data.time_s, data.finding.vuln_class), data.target, data.out,
             timeout_s=data.time_s + 60,
         )
         (data.out / "fuzz.log").write_text(result.output, encoding="utf-8")
@@ -98,7 +98,7 @@ class FuzzerAgent(Agent[FuzzJob, FuzzOutcome]):
         reproduced = 0
         for _ in range(self.replays):
             result = self.sandbox.run(
-                self.adapter.replay_command(report.crash_file), data.target, data.out,
+                self.adapter.replay_command(report.crash_file, data.finding.vuln_class), data.target, data.out,
                 timeout_s=_REDOS_REPLAY_TIMEOUT_S if is_hang else 60,
             )
             matched = any(r.kind == report.kind for r in self.adapter.parse_reports(result.output))

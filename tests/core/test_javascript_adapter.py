@@ -144,3 +144,34 @@ def test_adapter_registry():
 
     assert get_adapter("javascript").name == "javascript"
     assert get_adapter("python").name == "python"
+
+
+def test_shelljs_prefixed_detector_title_is_a_finding():
+    # shelljs prefixes the error name: Jazzer prints "ShellJSInternalCommand Injection" (aaptjs).
+    output = (
+        "==1== ShellJSInternalCommand Injection\n"
+        "    in exec(): called with '/work/target/bin/linux/aapt l jaz_zer'\n"
+        "    at promistify (/work/target/index.js:18:3)\n"
+    )
+    [report] = parse_jazzer_output(output)
+    assert report.kind == "Command Injection" and report.is_vulnerability
+
+
+def test_only_the_findings_class_detector_runs():
+    adapter = JavaScriptAdapter()
+    fuzz = adapter.fuzz_command(5, "command-injection")
+    assert "--disable_bug_detectors=prototype-pollution" in fuzz
+    assert "--disable_bug_detectors=path-traversal" in fuzz
+    assert "--disable_bug_detectors=command-injection" not in fuzz
+    assert fuzz.index("--disable_bug_detectors=path-traversal") < fuzz.index("--")  # a Jazzer flag
+    # Replay and coverage must run with the same detectors, or the crash would not reproduce.
+    assert adapter.replay_command("crash-1", "command-injection")[-2:] == [
+        "--disable_bug_detectors=path-traversal", "--disable_bug_detectors=prototype-pollution"]
+    assert sum(f.startswith("--disable_bug_detectors") for f in adapter.coverage_command("c", "redos")) == 3
+
+
+def test_all_detectors_run_without_a_class_or_when_focus_is_off():
+    adapter = JavaScriptAdapter()
+    assert not any(f.startswith("--disable") for f in adapter.fuzz_command(5))
+    adapter.focus_detectors = False
+    assert not any(f.startswith("--disable") for f in adapter.fuzz_command(5, "command-injection"))

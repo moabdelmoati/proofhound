@@ -59,6 +59,7 @@ def main() -> None:
     ap.add_argument("--only", nargs="*", default=None, help="case ids to replay (default: all)")
     ap.add_argument("--workers", type=int, default=3, help="parallel findings (each uses one container)")
     ap.add_argument("--runtime-guard", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--class-detectors-only", action=argparse.BooleanOptionalAction, default=True)
     args = ap.parse_args()
 
     settings = load_settings(args.config)
@@ -66,6 +67,7 @@ def main() -> None:
     sandbox = DockerSandbox(settings.sandbox)
     sandbox.check_ready()
     adapter = JavaScriptAdapter()
+    adapter.focus_detectors = args.class_detectors_only
     analyzer = AnalyzerAgent(adapter, SemgrepEngine(), settings.sast.rules_dir)
     fuzzer = FuzzerAgent(sandbox, adapter, class_seeds=settings.harness.class_seeds)
 
@@ -95,7 +97,8 @@ def main() -> None:
                 break
         for f in gt:
             findings[(case, f.id)] = (f, repo)
-    print(f"{len(findings)} findings, {len(runs)} run(s), runtime_guard={args.runtime_guard}", flush=True)
+    print(f"{len(findings)} findings, {len(runs)} run(s), runtime_guard={args.runtime_guard}, "
+          f"class_detectors_only={args.class_detectors_only}", flush=True)
 
     jobs = []
     for model, per in runs.values():

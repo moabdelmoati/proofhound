@@ -22,15 +22,16 @@ class LanguageAdapter(ABC):
     def harness_template(self, module: str = "") -> str: ...
 
     @abstractmethod
-    def fuzz_command(self, time_s: int) -> list[str]:
-        """Fuzz `<out>/harness` and store crashes in `<out>`, corpus in `<out>/corpus`."""
+    def fuzz_command(self, time_s: int, vuln_class: str | None = None) -> list[str]:
+        """Fuzz `<out>/harness` and store crashes in `<out>`, corpus in `<out>/corpus`. With
+        `vuln_class`, the fuzzer may run only that class's bug detector."""
 
     @abstractmethod
-    def replay_command(self, inputs: str) -> list[str]:
+    def replay_command(self, inputs: str, vuln_class: str | None = None) -> list[str]:
         """Run the harness once on a file or directory under `<out>`, no fuzzing."""
 
     @abstractmethod
-    def coverage_command(self, inputs: str) -> list[str]:
+    def coverage_command(self, inputs: str, vuln_class: str | None = None) -> list[str]:
         """Like `replay_command`, also writing a coverage report to `<out>/coverage`."""
 
     @abstractmethod

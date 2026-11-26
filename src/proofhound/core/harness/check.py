@@ -86,7 +86,7 @@ def check_harness(
             return check
 
         probe = sandbox.run(
-            adapter.fuzz_command(probe_time_s), target, out, timeout_s=probe_time_s + 45,
+            adapter.fuzz_command(probe_time_s, vuln_class), target, out, timeout_s=probe_time_s + 45,
         )
         (out / "harness-probe.log").write_text(probe.output, encoding="utf-8")
         check.async_errors = guard_errors(probe.output)
@@ -109,7 +109,7 @@ def check_harness(
 
         # Never accept a coverage report left by an earlier attempt.
         shutil.rmtree(out / "coverage", ignore_errors=True)
-        coverage = sandbox.run(adapter.coverage_command("corpus"), target, out, timeout_s=60)
+        coverage = sandbox.run(adapter.coverage_command("corpus", vuln_class), target, out, timeout_s=60)
         (out / "coverage.log").write_text(coverage.output, encoding="utf-8")
         hits = adapter.function_hits(out, function)
         check.reached = hits is not None and hits > 0
@@ -123,7 +123,7 @@ def check_harness(
         elif fuzz_inline and not check.confirmed:
             fuzz_s = fuzz_time_s or probe_time_s
             fuzz_run = sandbox.run(
-                adapter.fuzz_command(fuzz_s), target, out, timeout_s=fuzz_s + 45,
+                adapter.fuzz_command(fuzz_s, vuln_class), target, out, timeout_s=fuzz_s + 45,
             )
             (out / "fuzz-inline.log").write_text(fuzz_run.output, encoding="utf-8")
             check.fuzz_seconds += fuzz_s

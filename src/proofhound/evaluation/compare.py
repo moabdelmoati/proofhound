@@ -125,6 +125,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--repair-after", type=int, default=0, metavar="K",
                     help="With --rejection-sampling: after K fresh samples, the remaining attempts "
                          "repair the best harness so far with its failure feedback (0 = off).")
+    ap.add_argument("--class-detectors-only", action=argparse.BooleanOptionalAction, default=None,
+                    help="Override sandbox.class_detectors_only (default: config value).")
     ap.add_argument("--runtime-guard", action=argparse.BooleanOptionalAction, default=None,
                     help="Override sandbox.runtime_guard from the config (default: config value).")
     ap.add_argument("--ground-truth-only", action="store_true",
@@ -157,6 +159,8 @@ def main(argv: list[str] | None = None) -> None:
     settings.harness.sampling_repair_after = args.repair_after
     if args.runtime_guard is not None:
         settings.sandbox.runtime_guard = args.runtime_guard
+    if args.class_detectors_only is not None:
+        settings.sandbox.class_detectors_only = args.class_detectors_only
     missing = [k for k in args.models if k not in settings.models]
     if missing:
         sys.exit(f"unknown model(s) {missing}; available: {', '.join(settings.models)}")
@@ -169,6 +173,7 @@ def main(argv: list[str] | None = None) -> None:
 
     args.out.mkdir(parents=True, exist_ok=True)
     adapter = JavaScriptAdapter()
+    adapter.focus_detectors = settings.sandbox.class_detectors_only
     analyzer = AnalyzerAgent(adapter, SemgrepEngine(), settings.sast.rules_dir)
     agents, fuzzers, loggers = {}, {}, {}
     for key in args.models:

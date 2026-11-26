@@ -74,6 +74,11 @@ class JavaScriptAdapter(LanguageAdapter):
     extensions = tuple(_LANGUAGES)
     fuzzer = "jazzer.js"
     sandbox_image = "proofhound/jazzerjs:latest"
+    # Run only the bug detector of the finding's class. Another class's detector can only report a
+    # crash that does not confirm the finding, and it ends the run first: shelljs extends
+    # String.prototype at load, so Prototype Pollution fired before any command could be injected
+    # (aaptjs, buns, dns-sync); path.normalize tripped Path Traversal before eslint-fixer's exec.
+    focus_detectors = True
 
     def functions(self, file: Path, source: bytes) -> list[ChangedFunction]:
         """Every function in the file, outermost first."""
@@ -114,18 +119,29 @@ class JavaScriptAdapter(LanguageAdapter):
     # short per-input timeout, catastrophic regex backtracking (ReDoS) is invisible — the run just
     # stalls to -max_total_time and records no crash. Jazzer's own default is 5s; we set it
     # explicitly so the ReDoS signal does not silently depend on that default.
-    def fuzz_command(self, time_s: int) -> list[str]:
+    def detector_flags(self, vuln_class: str | None) -> list[str]:
+        """Jazzer flags that disable every built-in detector except the one for `vuln_class`
+        (all of them for ReDoS, which is detected by the per-input timeout)."""
+        if not self.focus_detectors or not vuln_class:
+            return []
+        keep = vuln_class.lower()
+        if keep not in JAZZER_DETECTORS and keep != REDOS_KIND.lower():
+            return []
+        return [f"--disable_bug_detectors={d}" for d in JAZZER_DETECTORS if d != keep]
+
+    def fuzz_command(self, time_s: int, vuln_class: str | None = None) -> list[str]:
         return [
             "jazzer", HARNESS, f"{OUT}/corpus", f"--timeout={PER_INPUT_TIMEOUT_MS}",
+            *self.detector_flags(vuln_class),
             "--", f"-max_total_time={time_s}", f"-artifact_prefix={OUT}/",
         ]
 
-    def replay_command(self, inputs: str) -> list[str]:
-        return ["jazzer", HARNESS, f"{OUT}/{inputs}", "-m", "regression"]
+    def replay_command(self, inputs: str, vuln_class: str | None = None) -> list[str]:
+        return ["jazzer", HARNESS, f"{OUT}/{inputs}", "-m", "regression", *self.detector_flags(vuln_class)]
 
-    def coverage_command(self, inputs: str) -> list[str]:
+    def coverage_command(self, inputs: str, vuln_class: str | None = None) -> list[str]:
         return [
-            *self.replay_command(inputs),
+            *self.replay_command(inputs, vuln_class),
             "--coverage", "--coverageDirectory", f"{OUT}/coverage", "--coverageReporters", "json",
         ]
 
@@ -180,6 +196,7 @@ class JavaScriptAdapter(LanguageAdapter):
 
 HARNESS = f"{OUT}/harness.js"
 SECURITY_DETECTORS = {"Command Injection", "Path Traversal", "Prototype Pollution"}
+JAZZER_DETECTORS = ("command-injection", "path-traversal", "prototype-pollution")  # --disable_bug_detectors names
 # A single fuzz input slower than this (Jazzer --timeout, milliseconds) is reported as a timeout —
 # our ReDoS crash signal. Catastrophic backtracking blows well past it; a legit slow input will not.
 PER_INPUT_TIMEOUT_MS = 10000
@@ -192,7 +209,7 @@ _ARTIFACT = re.compile(r"Test unit written to (\S+)")
 # prints its "==N== <Detector>" header: Node prints the error ("Error: Command Injection", or
 # Bluebird's "Possibly unhandled Command Injection") and libFuzzer then reports "fuzz target exited".
 _ASYNC_FINDING = re.compile(
-    r"^(?:Uncaught )?(?:Error: |Possibly unhandled (?:Error: )?)(" + "|".join(SECURITY_DETECTORS) + r")\s*$"
+    r"^(?:Uncaught )?(?:Error: |Possibly unhandled (?:Error: )?)\w*?(" + "|".join(SECURITY_DETECTORS) + r")\s*$"
 )
 # Evidence that an async-format report came from a Jazzer bug detector and not from target code that
 # happens to throw an error with the same text: the detector's "in exec(): called with ..." line or
@@ -233,6 +250,8 @@ def parse_jazzer_output(output: str) -> list[FuzzerReport]:
         if header:
             title = header.group(1).strip()
             kind = "Uncaught Exception" if title.startswith("Uncaught Exception") else title
+            # shelljs prefixes the error name, so Jazzer prints "ShellJSInternalCommand Injection".
+            kind = next((d for d in SECURITY_DETECTORS if kind.endswith(d)), kind)
             current = FuzzerReport(kind, kind in SECURITY_DETECTORS, "", [], None)
             reports.append(current)
             unsaved.append(current)
