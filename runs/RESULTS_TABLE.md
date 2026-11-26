@@ -1,6 +1,65 @@
 # ProofHound — Final Results
 
-## 0. Update 2026-11-25 — oracle correction (re-scored, no model calls)
+## Final (2026-11-26) — every run re-scored under the corrected oracle
+
+The confirmation oracle had three defects that scored real exploits as failures, for every model.
+All are fixed, and every recorded harness of every run was replayed under the fixed oracle with
+`scripts/rescore_harnesses.py` (no model calls; harnesses byte-identical to the original runs).
+Artifacts: `runs/rescore-oracle2/`.
+
+1. **Async findings were not parsed** — a detector firing inside a promise/callback prints
+   `Error: Command Injection` with no `==N==` header (section 0).
+2. **Ordinary async target errors ended the run** before the fuzzer's next input — fixed by the
+   preloaded runtime guard (section 0).
+3. **Another class's detector ended the run first.** shelljs extends `String.prototype` at load,
+   so Prototype Pollution fired before any command could be injected (aaptjs, buns, dns-sync —
+   every model); on eslint-fixer `path.normalize` tripped Path Traversal before `exec`. Fuzz,
+   replay and coverage now run only the finding class's detector (`--disable_bug_detectors`).
+
+### Same pipeline as the original runs (`--ground-truth-only --class-seeds --rejection-sampling --call-chain-v2`)
+
+| Model | Confirmed (corrected oracle) | As originally scored |
+|---|---|---|
+| **ProofHound 14B v8 (ours, local)** | **23/27 = 85%** | 17/27 = 63% |
+| Claude Sonnet 5 (run 1 / run 2) | 24 / 23 → **87% mean** | 22 / 21 |
+| Claude Opus 5 (run 1 / run 2) | 23 / 23 → **85%** (refusals scored as failures) | 22 / 21 |
+| GPT-6 | 14/27 = 52% | 10/27 = 37% |
+| Gemini 3.8 Flash | 12/27 = 44% | 10/27 = 37% |
+| Kimi K3 | 12/27 = 44% | 10/27 = 37% |
+| DeepSeek V4 Pro | 10/27 = 37% | 6/27 = 22% |
+
+**ProofHound v8 23 vs Claude 5 mean 23.25 — parity, within Claude's own run-to-run variance (±1).**
+GPT-6 (the best non-Claude frontier model) confirms 14: ours is ~1.6x.
+
+### Phase 0–2 pipeline (`+ --entry-points --repair-after 2`)
+
+| Model | Confirmed (corrected oracle) |
+|---|---|
+| **ProofHound 14B v8** (prompt budget 4096) | **23/27 = 85%** |
+| Claude Sonnet 5 | 26/27 = 96% |
+| Claude Opus 5 | 24/27 = 89% (2 refusals scored as failures) |
+| Claude Sonnet 5, entry points without repair | 23/27 = 85% |
+
+- The repair loop (attempts 3–5 get the failed harness and its feedback) is what lifts Claude here:
+  without it Sonnet scores 23, the same as v8. v8 was never trained on a repair prompt (0 of 173
+  training examples) and its repairs mostly return the harness unchanged; the entry point gave it
+  alfred-workflow-nodejs, the case its cut-off prompt had made it miss.
+- v8's remaining failures in this run: codecov, api-proxy, eslint-fixer, dns-sync. dns-sync cannot
+  be confirmed by any model with this oracle (shelljs runs the command in a child Node process
+  without Jazzer hooks), so 26 is the ceiling.
+- Phase 0–2 numbers for Claude and v8 are replays of the harnesses those runs produced under the
+  older oracle; a fresh run's repair feedback could differ slightly. Treat every number as ±1 case.
+
+### Checks behind the numbers
+- Gains from defect 3, by run: aaptjs in all 13 runs, buns in 7, eslint-fixer in 2 (GPT-6,
+  DeepSeek), curling in 1 (Kimi, recovering its earlier fuzzing-variance loss). **No run lost a
+  case.** Hand-checked: aaptjs stack reaches `index.js:18:3` (the ground-truth sink) through
+  `list → promistify → shelljs exec`; buns hits `execSync('npm i --save-dev jaz_zer')` at
+  `lib/index.js:678:9` (the ground-truth sink).
+- Same 27 findings for every model; prompts byte-identical across models within a pipeline;
+  Claude via the CLI at `effort: low`; one fuzzing environment (local Docker).
+
+## 0. Update 2026-11-25 — oracle correction, step 1 (superseded by "Final" above)
 
 Two defects in the confirmation oracle scored real exploits as failures, for every model:
 
@@ -48,7 +107,7 @@ so prompts and harnesses are byte-identical to the original runs. Artifacts: `ru
   angular-http-server, async-git never get past the first rejected input. With the guard but the
   old parser, eslint-fixer's finding (printed in the async form) would still be missed.
 
-## 0b. Claude 5 under the Phase 0–2 pipeline (2026-11-25) — ProofHound v8 still to run
+## 0b. Claude 5 under the Phase 0–2 pipeline (2026-11-25, superseded by "Final" above)
 
 New pipeline: corrected oracle + runtime guard (Phase 0), verified entry point in the prompt
 (`--entry-points`, Phase 1), and sampling with repair after 2 fresh samples (`--repair-after 2`,

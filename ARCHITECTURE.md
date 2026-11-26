@@ -53,7 +53,9 @@ vulnerabilities (with a proof-of-crash), separating true bugs from SAST false po
    replays. Detector reports raised inside promises/callbacks (`Error: Command Injection`, no
    `==N==` header) are parsed too. Every Node process preloads `core/fuzzing/runtime_guard.js`
    (`sandbox.runtime_guard`): asynchronous target errors that are not findings no longer end the
-   run, so the fuzzer gets past input the target rejects; findings still end it.
+   run, so the fuzzer gets past input the target rejects; findings still end it. Only the bug
+   detector of the finding's class runs (`sandbox.class_detectors_only`): another class's detector
+   never confirms the finding but would end the run first (shelljs trips Prototype Pollution at load).
 
 4. **Reporting** — `core/reporting/sarif.py`.
    Emits `report.json` and `report.sarif`. SARIF uploads into GitHub code scanning (Security tab +
@@ -98,8 +100,8 @@ configs/default.yaml      models, budgets, sandbox limits
 
 `Qwen2.5-Coder-14B-Instruct` + a LoRA adapter, fine-tuned on Claude/Gemini-distilled confirmed
 harnesses (clean train/eval split, pipeline-format prompts). On the benchmark's ground-truth CVEs,
-re-scored under the corrected oracle, it confirms **78% (21/27)** — on par with Claude 5 (mean 80%)
-and above the other frontier models tested through the same pipeline (30–44%); as originally scored
+re-scored under the corrected oracle, it confirms **85% (23/27)** — on par with Claude 5 (mean 86%
+under the same pipeline) and ~1.6x the best other frontier model (GPT-6, 52%); as originally scored
 it was 63%. See `runs/RESULTS_TABLE.md`. The adapter was trained with a 1826-token prompt budget;
 `serve_local.py --prompt-budget` serves longer prompts (the base model's context is 32K).
 
