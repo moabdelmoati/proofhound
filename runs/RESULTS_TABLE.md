@@ -1,5 +1,40 @@
 # ProofHound — Final Results
 
+## Reproduction, leakage check and held-out benchmark (2026-11-27) — read this first
+
+All runs below are **fresh** (new model calls, not replays) under the corrected oracle, original
+pipeline flags (`--ground-truth-only --class-seeds --rejection-sampling --call-chain-v2`), v8
+served at its trained prompt budget (1826). Every confirmation was checked: the detector's stack
+contains target code (and, on the held-out set, the ground-truth sink's file).
+
+**Leakage found.** 13 of the 27 benchmark ground-truth cases were in v8's training data
+(`training/data/harness_train_v6.jsonl`); 9 of them are the exact evaluated finding. Cause: the
+training builder read `training/cases/<case>/case.yaml` (`split: train`) before the benchmark's copy
+(`split: eval`); fixed in `scripts/build_training_v6.py`. So the benchmark is reported in two parts,
+and a separate held-out set was built (`scripts/make_heldout.py`, `benchmark/heldout.json`): 48
+cases whose **package** appears in neither the training data nor the benchmark (20
+command-injection, 28 path-traversal).
+
+| Model | Benchmark, all 27 (fresh) | Benchmark, 14 clean | **Held-out, 48 unseen** | **All unseen (14 + 48 = 62)** |
+|---|---|---|---|---|
+| **ProofHound 14B v8 (local)** | 23 (85%) | 12 | **30 (62%)** | **42 (68%)** |
+| Claude Sonnet 5 | 24 (89%) | 12 | **42 (88%)** | **54 (87%)** |
+| Claude Opus 5 | 24 (89%), 1 refusal | 12 | **40 (83%)**, 1 refusal | **52 (84%)** |
+
+- The fresh benchmark runs reproduce the replayed scores (v8 23, Sonnet 24/23, Opus 23/23) within
+  ±1 case.
+- **On packages it never saw, v8 confirms 68% vs Claude 5's 84–87% — about 80% of Claude's
+  result.** The parity on the original benchmark (23 vs 23.5) does not fully generalize; on its 14
+  clean cases it does hold (12 vs 12), but that sample is small.
+- Held-out by class: command injection v8 13/20, Sonnet 17, Opus 16; path traversal v8 17/28,
+  Sonnet 26, Opus 24 — the gap is mostly path traversal (HTTP-server style handlers).
+- v8's 18 held-out failures: 7 loaded but never reached the sink (wrong entry or missing stubs),
+  6 never loaded, 5 reached without confirming; prompt truncation touched only 3 of them.
+- Sonnet's hangersteak "confirmation" was the harness itself calling `path.join` with
+  `../../jaz_zer`, so the detector fired in harness code — scored here as **not** confirmed
+  (Sonnet's summary says 43). No other confirmation in these runs lacks target code in its stack.
+- Artifacts: `runs/gt-v8-r2`, `runs/gt-cli-{sonnet5,opus5}-r3`, `runs/heldout-{v8,cli-sonnet5,cli-opus5}`.
+
 ## Final (2026-11-26) — every run re-scored under the corrected oracle
 
 The confirmation oracle had three defects that scored real exploits as failures, for every model.

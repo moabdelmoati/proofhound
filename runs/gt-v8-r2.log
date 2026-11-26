@@ -1,0 +1,226 @@
+cases: 31  models: ['local-harness']  fuzz: True
+
+[aaptjs_1.3.1] 1 finding(s) (ground_truth only)
+Call chain:
+  1. list(apkfilePath: string, callback: function)
+  2. promistify(cmd: string, callback: function)
+  3. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 3 attempt(s) | 3,783 tokens | 76.1s
+[adb-driver_0.1.8] 1 finding(s) (ground_truth only)
+Call chain:
+  1. execADBCommand(command: string, option: unknown)
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,093 tokens | 16.2s
+[alfred-workflow-nodejs_2.0.1] 1 finding(s) (ground_truth only)
+Call chain:
+  1. require(module).utils (provides Utils)
+  2. remove(key: unknown, callback: function)
+  3. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] loaded in 5 attempt(s) | 4,755 tokens | 119.4s
+[angular-http-server_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 16 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 2 attempt(s) | 2,640 tokens | 120.5s
+[apex-publish-static-files_2.0.0] no SAST finding matches the ground_truth sink — skipped
+[api-proxy_0.0.2] 1 finding(s) (ground_truth only)
+Call chain:
+  1. writeStatic(request: object, response: unknown, callback: function)
+  2. writeFile(request: unknown, response: object, filepath: string)
+  3. readFile(args: unknown)  — sink
+
+  [local-harness] loaded in 5 attempt(s) | 7,597 tokens | 138.8s
+[arpping_2.0.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. ping(range: array)  — precondition: Array.isArray(range) && range.length
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 2 attempt(s) | 2,263 tokens | 66.5s
+[asset-cache_0.0.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 31 inside `loadFile()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,307 tokens | 18.3s
+[async-git_1.13.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 11 inside `module.exports()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,046 tokens | 30.5s
+[bestzip_2.1.6] 1 finding(s) (ground_truth only)
+Call chain:
+  1. nativeZip(data)
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,222 tokens | 34.4s
+[blamer_0.1.13] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 24 inside `module.exports()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,234 tokens | 19.9s
+
+============================================================
+PROGRESS — 10/31 cases done
+============================================================
+model          findings  errors  syntax_ok  loaded     reached  confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  ---------  -------  ---------  ----------  -----------
+local-harness  10        0       10 (100%)  10 (100%)  8 (80%)  8 (80%)    2694        64.1       
+
+[buns_1.1.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 678 inside `install()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 2 attempt(s) | 4,129 tokens | 275.9s
+[clamscan_1.2.0] no SAST finding matches the ground_truth sink — skipped
+[codecov_3.6.4] 1 finding(s) (ground_truth only)
+Call chain:
+  1. upload(args: object, on_success: object, on_failure: unknown)
+  2. execSync(cmd: string, cb: function)  — sink
+
+  [local-harness] reached in 5 attempt(s) | 9,448 tokens | 280.7s
+[command-exists_1.2.2] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 78 inside `commandExistsUnixSync()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,518 tokens | 15.9s
+[compass-compile_0.0.1] 1 finding(s) (ground_truth only)
+Call chain:
+  1. compile(options: object)
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 991 tokens | 17.7s
+[connection-tester_0.2.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. ConnectionTester(host: string, port: number, callbackOrConnectTimeout: function, callback: function)  — precondition: typeof callbackOrConnectTimeout === 'function' && typeof callbackOrConnectTimeout === 'number' && callbackOrConnectTimeout === undefined
+  2. testSync(host: string, port: number, connectTimeout: number)
+  3. toString(args: unknown)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,494 tokens | 21.9s
+[curling_0.2.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 56 inside `exports.run()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,675 tokens | 18.8s
+[curljs_0.1.2] 1 finding(s) (ground_truth only)
+Call chain:
+  1. curl(url: string, options: function, callback: function)  — precondition: typeof options == "function"
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,900 tokens | 20.3s
+[deferred-exec_0.3.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 42 inside `deferredChildProcess()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,763 tokens | 23.7s
+[diskstats_0.0.2] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 44 inside `stat.prototype._fetchSpace()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,392 tokens | 17.7s
+[diskusage-ng_0.2.6] 1 finding(s) (ground_truth only)
+Call chain:
+  1. diskusage(path: string, cb: function)  — precondition: path.indexOf('"') !== -1
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,098 tokens | 19.7s
+
+============================================================
+PROGRESS — 20/31 cases done
+============================================================
+model          findings  errors  syntax_ok  loaded     reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  ---------  --------  ---------  ----------  -----------
+local-harness  20        0       20 (100%)  20 (100%)  18 (90%)  17 (85%)   2617        67.6       
+
+[dns-sync_0.1.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. resolve(hostname: string)  — precondition: response && response.code === 0
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] loaded in 5 attempt(s) | 4,988 tokens | 181.6s
+[enpeem_2.2.0] no SAST finding matches the ground_truth sink — skipped
+[eslint-fixer_0.1.5] 1 finding(s) (ground_truth only)
+Call chain:
+  1. fix(filePath: array, options: object)
+  2. exec(cmd: string)  — sink
+
+  [local-harness] confirmed in 3 attempt(s) | 4,212 tokens | 67.0s
+[extra-asciinema_1.0.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. uploadSync(f: string)
+  2. execSync(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,012 tokens | 18.9s
+[ffmpeg-sdk_0.0.5] 1 finding(s) (ground_truth only)
+Call chain:
+  1. execute(command: string)
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,204 tokens | 14.9s
+[ffmpegdotjs_0.0.4] no SAST finding matches the ground_truth sink — skipped
+[find-process_1.4.4] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 19 inside `exec()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,742 tokens | 18.5s
+[freespace_1.0.4] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 51 inside `exports.check()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,546 tokens | 19.5s
+[@vivaxy-here_3.1.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 11 inside `module.exports()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 818 tokens | 23.5s
+
+================================================================================
+SUMMARY
+================================================================================
+model          findings  errors  syntax_ok  loaded     reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  ---------  --------  ---------  ----------  -----------
+local-harness  27        0       27 (100%)  27 (100%)  23 (85%)  23 (85%)   2513        62.8       
+
+model          vuln_class         findings  errors  syntax_ok  loaded     reached   confirmed  avg_tokens  avg_seconds
+-------------  -----------------  --------  ------  ---------  ---------  --------  ---------  ----------  -----------
+local-harness  command-injection  23        0       23 (100%)  23 (100%)  20 (87%)  20 (87%)   2413        60.7       
+local-harness  path-traversal     4         0       4 (100%)   4 (100%)   3 (75%)   3 (75%)    3090        75.3       
+
+-> runs\gt-v8-r2\summary.json
