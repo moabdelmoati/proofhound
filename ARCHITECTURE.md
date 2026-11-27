@@ -100,13 +100,10 @@ configs/default.yaml      models, budgets, sandbox limits
 ## The model
 
 `Qwen2.5-Coder-14B-Instruct` + a LoRA adapter, fine-tuned on Claude/Gemini-distilled confirmed
-harnesses (pipeline-format prompts). Note: 13 of the 27 benchmark ground-truth cases were also in
-the v8 training data (a split-check bug, fixed in scripts/build_training_v6.py); results are
-reported on the clean subset and on a separate held-out set too. On the benchmark's ground-truth CVEs,
-re-scored under the corrected oracle, it confirms **85% (23/27)**, on par with Claude 5 (86%) and ~1.6x
-GPT-6 (52%). On **62 cases from packages it never saw** (14 clean benchmark cases + the 48-case
-held-out set) it confirms **68%** vs Claude 5's 84–87%, about 80% of Claude's result. See `runs/RESULTS_TABLE.md`. The adapter was trained with a 1826-token prompt budget;
-`serve_local.py --prompt-budget` serves longer prompts (the base model's context is 32K).
+harnesses (pipeline-format prompts). On **62 ground-truth vulnerabilities from packages it never saw in
+training** it confirms **68%** (command injection 72%, path traversal 63%) vs Claude 5's 84–87% —
+about 80% of Claude's result, fully on-prem. See `runs/RESULTS_TABLE.md` (headline section).
+The adapter was trained with a 1826-token prompt budget; `serve_local.py --prompt-budget` serves longer prompts (the base model's context is 32K).
 
 ## Deployment
 

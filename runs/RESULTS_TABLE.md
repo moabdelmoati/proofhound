@@ -1,6 +1,27 @@
 # ProofHound — Final Results
 
-## Reproduction, leakage check and held-out benchmark (2026-11-27) — read this first
+## Headline: 62 vulnerabilities the local model never saw in training
+
+The evaluation set is every ground-truth vulnerability whose package is **not** in the v8
+training data: the 14 clean cases of `benchmark/cases` plus the 48-case held-out set
+(`benchmark/heldout.json`). Fresh runs, corrected oracle, same pipeline for every model
+(`--ground-truth-only --class-seeds --rejection-sampling --call-chain-v2`), v8 served locally at
+its trained prompt budget. Every confirmation was checked to fire in target code.
+
+| Model | Confirmed / 62 | Command injection / 32 | Path traversal / 30 |
+|---|---|---|---|
+| **ProofHound 14B v8 (local, on-prem)** | **42 (68%)** | **23 (72%)** | **19 (63%)** |
+| Claude Sonnet 5 | 54 (87%) | 27 (84%) | 27 (90%) |
+| Claude Opus 5 | 52 (84%), 2 refusals | 26 (81%) | 26 (87%) |
+
+**v8 reaches ~80% of Claude 5's result (42 vs 53 mean) on vulnerabilities it never saw, fully
+local.** On command injection it is close (23 vs 26–27); the gap is path traversal (19 vs 26–27),
+mostly HTTP-server-style request handlers. The other frontier models (GPT-6, Gemini, Kimi,
+DeepSeek) were not run on the held-out set (their gateway became paid), so they are not in this
+table. The original 27-case benchmark is kept below for the record only: 13 of its cases were in
+the training data (see the next section).
+
+## Reproduction, leakage check and held-out benchmark (2026-11-27)
 
 All runs below are **fresh** (new model calls, not replays) under the corrected oracle, original
 pipeline flags (`--ground-truth-only --class-seeds --rejection-sampling --call-chain-v2`), v8
