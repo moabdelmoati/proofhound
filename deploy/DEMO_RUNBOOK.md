@@ -106,9 +106,10 @@ The headline: **confirmed = 1**. The model proved a real command-injection.
 ### Optional — show the broader benchmark
 If asked how it does across many CVEs, show the saved results instead of running live:
 ```bash
-cat experiments/results/RESULTS_TABLE.md
+cat runs/RESULTS_TABLE.md
 ```
-(Local 14B v8 confirmed 63% of the 27 ground-truth CVEs — beating GPT-6 / Gemini / Kimi on the same set.)
+(On 62 vulnerabilities from packages it never saw, the local 14B v8 confirms 68% vs Claude 5's
+84–87% — about 80% of Claude's result, fully on-prem.)
 
 ---
 

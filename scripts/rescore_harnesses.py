@@ -7,10 +7,10 @@ change to the oracle (parser, sandbox runtime guard) can be measured on every mo
 for free and like-for-like. Attempts are replayed in their recorded order and a finding stops at
 its first confirmation, as rejection sampling does.
 
-    python scripts/rescore_harnesses.py --runs runs/groundtruth-final-v8 runs/gt-cli-sonnet5 \
-        --out runs/rescore-phase0 --workers 3
+    python scripts/rescore_harnesses.py --runs runs/<run-a> runs/<run-b> \
+        --cases benchmark/unseen --out runs/rescore --workers 3
     # ablation: the same harnesses with the runtime guard off
-    python scripts/rescore_harnesses.py ... --no-runtime-guard --out runs/rescore-phase0-noguard
+    python scripts/rescore_harnesses.py ... --no-runtime-guard --out runs/rescore-noguard
 """
 
 import argparse
@@ -37,7 +37,7 @@ STAGES = ("syntax_ok", "loaded", "reached", "confirmed")
 
 def load_attempts(run_dir: Path) -> tuple[str, dict[tuple[str, str], list[dict]]]:
     """(label, attempts per (case, finding)). The label is the run dir's name, since two runs of
-    one model (gt-cli-opus5, gt-cli-opus5-r2) share the model key."""
+    one model share the model key."""
     [path] = sorted(run_dir.glob("attempts_*.jsonl"))
     model = run_dir.resolve().name
     per: dict[tuple[str, str], list[dict]] = defaultdict(list)

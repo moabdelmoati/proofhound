@@ -87,8 +87,8 @@ src/proofhound/
   single_agent/ multi_agent/   the two run modes
   evaluation/             compare.py — benchmark evaluation + --ground-truth-only
 
-benchmark/cases/          eval set (one ground_truth CVE per case + exploit test)
-benchmark/heldout.json    held-out eval set: packages never seen in training (scripts/make_heldout.py)
+benchmark/cases/          SecBench.js cases as git repos (ground_truth CVE + exploit test)
+benchmark/unseen.json     evaluation set: cases whose package the model never saw (scripts/make_eval_set.py)
 training/                 data builders, the model fine-tuning notebooks, the inference server
 data/seeds/               class-aware fuzzer seed corpora
 docker/jazzerjs/          the fuzzing sandbox image
