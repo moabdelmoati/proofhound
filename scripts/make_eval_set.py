@@ -6,7 +6,8 @@ in the evaluation set when:
 
   - its *package* does not appear anywhere in the model's training data
     (training/data/harness_train_v6.jsonl, the v8 adapter's 173 examples);
-  - its ground-truth class is command-injection or path-traversal;
+  - its ground-truth class is one the oracle can confirm (command injection, path traversal,
+    prototype pollution, or ReDoS via the per-input timeout);
   - its dependencies are installed (repo/node_modules), or it declares none;
   - the SAST analyzer produces the ground-truth finding (ground_truth_findings), as
     compare.py --ground-truth-only requires.
@@ -36,7 +37,8 @@ TRAIN_DATA = Path("training/data/harness_train_v6.jsonl")
 POOLS = (Path("benchmark/cases"), Path("training/cases"))  # earlier pool wins on a shared package
 OUT_DIR = Path("benchmark/unseen")
 MANIFEST = Path("benchmark/unseen.json")
-CLASSES = {"command-injection", "path-traversal"}
+# Classes the oracle can confirm: three Jazzer.js bug detectors plus ReDoS (per-input timeout).
+CLASSES = ("command-injection", "path-traversal", "prototype-pollution", "redos")
 
 
 def package(case_id: str) -> str:
@@ -66,6 +68,11 @@ def link(src: Path, dst: Path) -> None:
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser(description="Build benchmark/unseen.json from SecBench cases.")
+    ap.add_argument("--classes", nargs="+", default=list(CLASSES),
+                    help=f"Ground-truth classes to include (default: {' '.join(CLASSES)}).")
+    classes = set(ap.parse_args().classes)
     trained = {package(json.loads(line)["case"])
                for line in TRAIN_DATA.read_text(encoding="utf-8").splitlines() if line.strip()}
     analyzer = AnalyzerAgent(JavaScriptAdapter(), SemgrepEngine(), Path("rules/semgrep/javascript"))
@@ -76,7 +83,7 @@ def main() -> None:
             m = yaml.safe_load(path.read_text(encoding="utf-8"))
             gt = m.get("ground_truth") or {}
             pkg, repo = package(m["id"]), path.parent / "repo"
-            if pkg in trained or pkg in taken or gt.get("class") not in CLASSES or not gt.get("sink"):
+            if pkg in trained or pkg in taken or gt.get("class") not in classes or not gt.get("sink"):
                 continue
             if needs_install(repo):
                 dropped.append((m["id"], "dependencies not installed"))
@@ -99,12 +106,14 @@ def main() -> None:
         link(Path(case["pool"]) / case["dir"], OUT_DIR / case["dir"])
     MANIFEST.write_text(json.dumps({
         "description": "Evaluation set: SecBench.js vulnerabilities whose package never appears in the "
-                       "model's training data (training/data/harness_train_v6.jsonl); ground truth "
-                       "command-injection or path-traversal; the analyzer finds the ground-truth sink. "
+                       "model's training data (training/data/harness_train_v6.jsonl); ground truth is a "
+                       "class the oracle can confirm (command injection, path traversal, prototype "
+                       "pollution, or ReDoS); the analyzer finds the ground-truth sink. "
                        "Built by scripts/make_eval_set.py.",
+        "classes": sorted(classes),
         "cases": kept, "dropped": [{"id": i, "reason": r} for i, r in dropped],
     }, indent=2), encoding="utf-8")
-    by_class = {c: sum(k["class"] == c for k in kept) for c in sorted(CLASSES)}
+    by_class = {c: sum(k["class"] == c for k in kept) for c in sorted(classes)}
     print(f"\nkept {len(kept)} {by_class}, dropped {len(dropped)} -> {MANIFEST}, {OUT_DIR}/")
 
 

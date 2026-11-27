@@ -1,5 +1,11 @@
 {
-  "description": "Evaluation set: SecBench.js vulnerabilities whose package never appears in the model's training data (training/data/harness_train_v6.jsonl); ground truth command-injection or path-traversal; the analyzer finds the ground-truth sink. Built by scripts/make_eval_set.py.",
+  "description": "Evaluation set: SecBench.js vulnerabilities whose package never appears in the model's training data (training/data/harness_train_v6.jsonl); ground truth is a class the oracle can confirm (command injection, path traversal, prototype pollution, or ReDoS); the analyzer finds the ground-truth sink. Built by scripts/make_eval_set.py.",
+  "classes": [
+    "command-injection",
+    "path-traversal",
+    "prototype-pollution",
+    "redos"
+  ],
   "cases": [
     {
       "id": "adb-driver_0.1.8",
@@ -170,6 +176,38 @@
       "finding_id": "fbdf8e147f"
     },
     {
+      "id": "dot-notes_3.2.0",
+      "pool": "training/cases",
+      "dir": "dot-notes_3.2.0",
+      "class": "prototype-pollution",
+      "sink": "lib/create.js:43:19",
+      "finding_id": "a42b466822"
+    },
+    {
+      "id": "dot-object_2.1.2",
+      "pool": "training/cases",
+      "dir": "dot-object_2.1.2",
+      "class": "prototype-pollution",
+      "sink": "index.js:415:25",
+      "finding_id": "ad5ec51313"
+    },
+    {
+      "id": "dset_1.0.0",
+      "pool": "training/cases",
+      "dir": "dset_1.0.0",
+      "class": "prototype-pollution",
+      "sink": "dist/dset.js:6:18",
+      "finding_id": "ed14e4c007"
+    },
+    {
+      "id": "ducktype_1.2.0",
+      "pool": "training/cases",
+      "dir": "ducktype_1.2.0",
+      "class": "redos",
+      "sink": "ducktype.js:165:24",
+      "finding_id": "6e7a940b4e"
+    },
+    {
       "id": "easy-node-server_1.2.1",
       "pool": "training/cases",
       "dir": "easy-node-server_1.2.1",
@@ -186,12 +224,28 @@
       "finding_id": "3e48d69174"
     },
     {
+      "id": "expand-hash_1.0.1",
+      "pool": "training/cases",
+      "dir": "expand-hash_1.0.1",
+      "class": "prototype-pollution",
+      "sink": "index.js:19:13",
+      "finding_id": "38f9394fd5"
+    },
+    {
       "id": "express-blinker_0.0.6",
       "pool": "training/cases",
       "dir": "express-blinker_0.0.6",
       "class": "path-traversal",
       "sink": "index.js:181:28",
       "finding_id": "bbb49ea68c"
+    },
+    {
+      "id": "extend-merge_1.0.5",
+      "pool": "training/cases",
+      "dir": "extend-merge_1.0.5",
+      "class": "prototype-pollution",
+      "sink": "base-extend.js:41:21",
+      "finding_id": "7b0336e6ae"
     },
     {
       "id": "exxxxxxxxxxx_1.0.2",
@@ -210,12 +264,28 @@
       "finding_id": "39577ba1ff"
     },
     {
+      "id": "fast-json-patch_2.0.4",
+      "pool": "training/cases",
+      "dir": "fast-json-patch_2.0.4",
+      "class": "prototype-pollution",
+      "sink": "lib/core.js:28:18",
+      "finding_id": "bc268df9a3"
+    },
+    {
       "id": "fbr-client_1.0.3",
       "pool": "training/cases",
       "dir": "fbr-client_1.0.3",
       "class": "path-traversal",
       "sink": "server.js:53:12",
       "finding_id": "7d04a72197"
+    },
+    {
+      "id": "flat-wrap_1.0.2",
+      "pool": "training/cases",
+      "dir": "flat-wrap_1.0.2",
+      "class": "prototype-pollution",
+      "sink": "index.js:193:43",
+      "finding_id": "774258e7ef"
     },
     {
       "id": "gamebutler_1.0.4",
@@ -232,6 +302,14 @@
       "class": "path-traversal",
       "sink": "index.js:8:8",
       "finding_id": "2c5bb94505"
+    },
+    {
+      "id": "gedi_1.6.3",
+      "pool": "training/cases",
+      "dir": "gedi_1.6.3",
+      "class": "prototype-pollution",
+      "sink": "gedi.js:393:32",
+      "finding_id": "fb3c3553ac"
     },
     {
       "id": "getstats_1.0.6",
@@ -330,6 +408,14 @@
       "finding_id": "527f6ee1ef"
     },
     {
+      "id": "highlight.js_10.4.0",
+      "pool": "training/cases",
+      "dir": "highlight.js_10.4.0",
+      "class": "redos",
+      "sink": "lib/core.js:858:36",
+      "finding_id": "a5bf42a9a4"
+    },
+    {
       "id": "hostr_2.0.0",
       "pool": "training/cases",
       "dir": "hostr_2.0.0",
@@ -346,12 +432,60 @@
       "finding_id": "d51c0f6afb"
     },
     {
+      "id": "html-parse-stringify_2.0.0",
+      "pool": "training/cases",
+      "dir": "html-parse-stringify_2.0.0",
+      "class": "redos",
+      "sink": "dist/html-parse-stringify.js:1:1428",
+      "finding_id": "f80b9e6a3f"
+    },
+    {
       "id": "http-file-server_0.2.6",
       "pool": "training/cases",
       "dir": "http-file-server_0.2.6",
       "class": "path-traversal",
       "sink": "http-file-server.js:200:22",
       "finding_id": "33aa04926f"
+    },
+    {
+      "id": "ini-parser_0.0.2",
+      "pool": "training/cases",
+      "dir": "ini-parser_0.0.2",
+      "class": "prototype-pollution",
+      "sink": "index.js:14:20",
+      "finding_id": "232674cf61"
+    },
+    {
+      "id": "ion-parser_0.5.2",
+      "pool": "training/cases",
+      "dir": "ion-parser_0.5.2",
+      "class": "prototype-pollution",
+      "sink": "parser.js:359:13",
+      "finding_id": "2535b8f931"
+    },
+    {
+      "id": "js-extend_0.0.1",
+      "pool": "training/cases",
+      "dir": "js-extend_0.0.1",
+      "class": "prototype-pollution",
+      "sink": "extend.js:17:23",
+      "finding_id": "10b7479ae2"
+    },
+    {
+      "id": "json-pointer_0.6.0",
+      "pool": "training/cases",
+      "dir": "json-pointer_0.6.0",
+      "class": "prototype-pollution",
+      "sink": "index.js:91:18",
+      "finding_id": "85966231eb"
+    },
+    {
+      "id": "json8-merge-patch_1.0.1",
+      "pool": "training/cases",
+      "dir": "json8-merge-patch_1.0.1",
+      "class": "prototype-pollution",
+      "sink": "lib/apply.js:25:12",
+      "finding_id": "b870837fab"
     },
     {
       "id": "kill-by-port_0.0.1",
@@ -378,12 +512,28 @@
       "finding_id": "32a66e8150"
     },
     {
+      "id": "libnested_1.5.0",
+      "pool": "training/cases",
+      "dir": "libnested_1.5.0",
+      "class": "prototype-pollution",
+      "sink": "index.js:27:20",
+      "finding_id": "71eebf61cc"
+    },
+    {
       "id": "lihuini_1.0.0",
       "pool": "training/cases",
       "dir": "lihuini_1.0.0",
       "class": "path-traversal",
       "sink": "index.js:5:8",
       "finding_id": "6d2fe14816"
+    },
+    {
+      "id": "lodash_4.17.11",
+      "pool": "training/cases",
+      "dir": "lodash_4.17.11",
+      "class": "prototype-pollution",
+      "sink": "lodash.js:2559:21",
+      "finding_id": "1e79b90db0"
     },
     {
       "id": "looppake_3.0.0",
@@ -402,12 +552,84 @@
       "finding_id": "43b08df2db"
     },
     {
+      "id": "lutils-merge_0.2.6",
+      "pool": "training/cases",
+      "dir": "lutils-merge_0.2.6",
+      "class": "prototype-pollution",
+      "sink": "merge.js:156:23",
+      "finding_id": "108f6b8ccc"
+    },
+    {
+      "id": "madlib-object-utils_0.1.6",
+      "pool": "training/cases",
+      "dir": "madlib-object-utils_0.1.6",
+      "class": "prototype-pollution",
+      "sink": "lib/utils.js:56:22",
+      "finding_id": "6999c7834f"
+    },
+    {
+      "id": "marked_0.3.6",
+      "pool": "training/cases",
+      "dir": "marked_0.3.6",
+      "class": "redos",
+      "sink": "lib/marked.js:662:31",
+      "finding_id": "4a8eb4c7ae"
+    },
+    {
       "id": "mcstatic_0.0.20",
       "pool": "training/cases",
       "dir": "mcstatic_0.0.20",
       "class": "path-traversal",
       "sink": "lib/responseHandlers.js:23:21",
       "finding_id": "a3f14791e3"
+    },
+    {
+      "id": "merge-options_1.0.0",
+      "pool": "training/cases",
+      "dir": "merge-options_1.0.0",
+      "class": "prototype-pollution",
+      "sink": "index.js:73:16",
+      "finding_id": "527e9a189e"
+    },
+    {
+      "id": "merge-recursive_0.0.3",
+      "pool": "training/cases",
+      "dir": "merge-recursive_0.0.3",
+      "class": "prototype-pollution",
+      "sink": "lib/index.js:66:14",
+      "finding_id": "518077beb2"
+    },
+    {
+      "id": "mergify_1.0.2",
+      "pool": "training/cases",
+      "dir": "mergify_1.0.2",
+      "class": "prototype-pollution",
+      "sink": "index.js:15:11",
+      "finding_id": "eec525f0d2"
+    },
+    {
+      "id": "minimist_1.0.0",
+      "pool": "training/cases",
+      "dir": "minimist_1.0.0",
+      "class": "prototype-pollution",
+      "sink": "index.js:189:16",
+      "finding_id": "5f8d75d20b"
+    },
+    {
+      "id": "mithril_1.0.0",
+      "pool": "training/cases",
+      "dir": "mithril_1.0.0",
+      "class": "prototype-pollution",
+      "sink": "mithril.js:982:19",
+      "finding_id": "f99203ff24"
+    },
+    {
+      "id": "mobile-detect_1.3.6",
+      "pool": "training/cases",
+      "dir": "mobile-detect_1.3.6",
+      "class": "redos",
+      "sink": "mobile-detect.js:375:32",
+      "finding_id": "53bd3a90f8"
     },
     {
       "id": "my-sn_1.0.1",
@@ -432,6 +654,14 @@
       "class": "path-traversal",
       "sink": "index.js:5:8",
       "finding_id": "eb142e4f7f"
+    },
+    {
+      "id": "nested-property_0.0.5",
+      "pool": "training/cases",
+      "dir": "nested-property_0.0.5",
+      "class": "prototype-pollution",
+      "sink": "index.js:95:27",
+      "finding_id": "2571083cde"
     },
     {
       "id": "nitro-server_1.3.3",
@@ -466,6 +696,14 @@
       "finding_id": "436b76d535"
     },
     {
+      "id": "node-oojs_1.4.0",
+      "pool": "training/cases",
+      "dir": "node-oojs_1.4.0",
+      "class": "prototype-pollution",
+      "sink": "bin/format/oojs.js:65:39",
+      "finding_id": "669f2551c5"
+    },
+    {
       "id": "node-simple-router_0.10.0",
       "pool": "training/cases",
       "dir": "node-simple-router_0.10.0",
@@ -498,6 +736,22 @@
       "finding_id": "8ddf3f043a"
     },
     {
+      "id": "objection_2.0.0",
+      "pool": "training/cases",
+      "dir": "objection_2.0.0",
+      "class": "prototype-pollution",
+      "sink": "lib/utils/objectUtils.js:246:32",
+      "finding_id": "1d06350021"
+    },
+    {
+      "id": "papaparse_5.1.1",
+      "pool": "training/cases",
+      "dir": "papaparse_5.1.1",
+      "class": "redos",
+      "sink": "papaparse.js:1142:14",
+      "finding_id": "51067d9605"
+    },
+    {
       "id": "peiserver_1.0.0",
       "pool": "training/cases",
       "dir": "peiserver_1.0.0",
@@ -512,6 +766,14 @@
       "class": "command-injection",
       "sink": "lib/stats.js:108:5",
       "finding_id": "92f84a5d6f"
+    },
+    {
+      "id": "property-expr_2.0.2",
+      "pool": "training/cases",
+      "dir": "property-expr_2.0.2",
+      "class": "prototype-pollution",
+      "sink": "index.js:55:28",
+      "finding_id": "6c578259ef"
     },
     {
       "id": "ps-visitor_0.0.2",
@@ -602,6 +864,22 @@
       "finding_id": "7fdd446a33"
     },
     {
+      "id": "shvl_2.0.1",
+      "pool": "training/cases",
+      "dir": "shvl_2.0.1",
+      "class": "prototype-pollution",
+      "sink": "index.js:10:40",
+      "finding_id": "9cc63e8b3c"
+    },
+    {
+      "id": "simple-markdown_0.7.2",
+      "pool": "training/cases",
+      "dir": "simple-markdown_0.7.2",
+      "class": "redos",
+      "sink": "simple-markdown.js:492:26",
+      "finding_id": "3376098b7c"
+    },
+    {
       "id": "songcaihong_1.0.0",
       "pool": "training/cases",
       "dir": "songcaihong_1.0.0",
@@ -658,6 +936,14 @@
       "finding_id": "840bf4adb5"
     },
     {
+      "id": "ua-parser-js_0.7.22",
+      "pool": "training/cases",
+      "dir": "ua-parser-js_0.7.22",
+      "class": "redos",
+      "sink": "src/ua-parser.js:98:42",
+      "finding_id": "454eab07a7"
+    },
+    {
       "id": "uekw1511server_1.0.1",
       "pool": "training/cases",
       "dir": "uekw1511server_1.0.1",
@@ -666,12 +952,28 @@
       "finding_id": "ba12f96f3d"
     },
     {
+      "id": "undefsafe_2.0.2",
+      "pool": "training/cases",
+      "dir": "undefsafe_2.0.2",
+      "class": "prototype-pollution",
+      "sink": "lib/undefsafe.js:106:17",
+      "finding_id": "8015eb4a10"
+    },
+    {
       "id": "ussasasa_1.0.0",
       "pool": "training/cases",
       "dir": "ussasasa_1.0.0",
       "class": "path-traversal",
       "sink": "index.js:8:8",
       "finding_id": "faea424c0b"
+    },
+    {
+      "id": "utils-extend_1.0.8",
+      "pool": "training/cases",
+      "dir": "utils-extend_1.0.8",
+      "class": "prototype-pollution",
+      "sink": "index.js:46:19",
+      "finding_id": "f7d80a27a5"
     },
     {
       "id": "vboxmanage.js_1.0.6",
@@ -738,12 +1040,36 @@
       "finding_id": "8726614f17"
     },
     {
+      "id": "x-assign_0.1.4",
+      "pool": "training/cases",
+      "dir": "x-assign_0.1.4",
+      "class": "prototype-pollution",
+      "sink": "index.js:34:20",
+      "finding_id": "fe3ee5ae5d"
+    },
+    {
       "id": "xbhxbh_1.1.0",
       "pool": "training/cases",
       "dir": "xbhxbh_1.1.0",
       "class": "path-traversal",
       "sink": "xbh.js:8:8",
       "finding_id": "aa0b7d8232"
+    },
+    {
+      "id": "y18n_3.2.1",
+      "pool": "training/cases",
+      "dir": "y18n_3.2.1",
+      "class": "prototype-pollution",
+      "sink": "index.js:156:34",
+      "finding_id": "d1f53309ca"
+    },
+    {
+      "id": "yargs-parser_6.0.0",
+      "pool": "training/cases",
+      "dir": "yargs-parser_6.0.0",
+      "class": "prototype-pollution",
+      "sink": "index.js:587:14",
+      "finding_id": "6a60b0f93b"
     },
     {
       "id": "yjmyjmyjm_1.0.0",
@@ -820,7 +1146,67 @@
       "reason": "no SAST finding at the ground-truth sink"
     },
     {
+      "id": "101_1.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "ajv_5.2.2",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "assign-deep_1.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "browserslist_4.16.4",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "cached-path-relative_1.0.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
       "id": "clamscan_1.2.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "class-transformer_0.1.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "codemirror_5.58.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "colors-cli_1.0.25",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "connie_0.1.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "copy-props_2.0.4",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "deep-override_1.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "deepref_1.1.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "dirty-json_0.4.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "ethers_5.2.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "fast-csv_4.3.5",
       "reason": "no SAST finding at the ground-truth sink"
     },
     {
@@ -832,7 +1218,15 @@
       "reason": "no SAST finding at the ground-truth sink"
     },
     {
+      "id": "forwarded_0.1.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
       "id": "get-npm-package-version_1.0.6",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "getobject_0.1.0",
       "reason": "no SAST finding at the ground-truth sink"
     },
     {
@@ -844,6 +1238,14 @@
       "reason": "no SAST finding at the ground-truth sink"
     },
     {
+      "id": "hoek_5.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "htmlparser_1.7.7",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
       "id": "http-live-simulator_1.0.0",
       "reason": "no SAST finding at the ground-truth sink"
     },
@@ -852,7 +1254,59 @@
       "reason": "analyzer error: TypeError"
     },
     {
+      "id": "inireader_1.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "is-email_1.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "is-my-json-valid_2.20.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "jointjs_3.4.0",
+      "reason": "analyzer error: RuntimeError"
+    },
+    {
+      "id": "js-data_3.0.9",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "jspdf_2.1.1",
+      "reason": "analyzer error: RuntimeError"
+    },
+    {
       "id": "killport_1.0.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "lutils_2.4.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "mathjs_7.4.0",
+      "reason": "analyzer error: RuntimeError"
+    },
+    {
+      "id": "minimatch_3.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "mixin-deep_2.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "mquery_3.2.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "nedb_1.8.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "no-case_2.3.1",
       "reason": "no SAST finding at the ground-truth sink"
     },
     {
@@ -860,7 +1314,23 @@
       "reason": "no SAST finding at the ground-truth sink"
     },
     {
+      "id": "node-ini_1.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
       "id": "npm-git-publish_0.2.4-beta",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "patchmerge_1.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "patchmerge_1.0.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "path-parse_1.0.6",
       "reason": "no SAST finding at the ground-truth sink"
     },
     {
@@ -868,7 +1338,43 @@
       "reason": "no SAST finding at the ground-truth sink"
     },
     {
+      "id": "phpjs_1.3.2",
+      "reason": "analyzer error: RuntimeError"
+    },
+    {
+      "id": "platform_1.3.4",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "printf_0.6.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "prompts_2.4.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "prototype_0.0.5",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
       "id": "public_0.1.2",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "ramda_0.27.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "record-like-deep-assign_1.0.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "remove-markdown_0.3.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "rfc6902_4.0.2",
       "reason": "no SAST finding at the ground-truth sink"
     },
     {
@@ -876,7 +1382,75 @@
       "reason": "no SAST finding at the ground-truth sink"
     },
     {
+      "id": "sds_3.2.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "semver-regex_3.1.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "set-in_1.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "set-or-get_1.2.10",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "simpl-schema_1.10.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "ssri_8.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "string_3.3.3",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "swiper_6.5.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "think-helper_1.1.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "three_0.122.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "tmpl_1.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
       "id": "total.js_3.4.6",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "tough-cookie_2.3.2",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "typeorm_0.2.24",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "url-regex_5.0.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "urlregex_0.5.0",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "valid-email_0.0.1",
+      "reason": "no SAST finding at the ground-truth sink"
+    },
+    {
+      "id": "ws_7.0.0",
       "reason": "no SAST finding at the ground-truth sink"
     }
   ]
