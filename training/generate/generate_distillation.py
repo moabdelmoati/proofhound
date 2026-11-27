@@ -32,11 +32,17 @@ import yaml
 CLASS_ORDER = ("command-injection", "path-traversal", "code-injection", "prototype-pollution", "redos")
 
 
-def eval_packages(benchmark_cases: Path) -> set[str]:
-    return {
+def eval_packages(benchmark_cases: Path, manifest: Path = Path("benchmark/unseen.json")) -> set[str]:
+    """Packages to exclude from training. The union of every case under `benchmark_cases` and,
+    when it exists, every case the evaluation manifest selected (benchmark/unseen.json)."""
+    pkgs = {
         yaml.safe_load(p.read_text(encoding="utf-8"))["package"]
         for p in benchmark_cases.glob("*/case.yaml")
     }
+    if manifest.is_file():
+        for case in json.loads(manifest.read_text(encoding="utf-8")).get("cases", []):
+            pkgs.add(case["id"].rsplit("_", 1)[0])
+    return pkgs
 
 
 def candidates(secbench: Path, classes: list[str], seed: int) -> list[tuple[str, str]]:
