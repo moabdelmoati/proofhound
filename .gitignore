@@ -32,6 +32,7 @@ runs/eval/*/*
 training/data/*
 !training/data/.gitkeep
 !training/data/distill-v5-chatml.jsonl
+!training/data/harness_train_v9.jsonl
 !training/data/distill-v5-promptcompletion.jsonl
 
 
