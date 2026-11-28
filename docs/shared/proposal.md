@@ -57,19 +57,26 @@ the project.
 ## 4. Objectives
 
 1. Shared per-commit infrastructure: analyze only changed functions, confirm findings by fuzzing in
-   a sandbox, and report a reproducing input. *(Term 1)*
-2. A working single-agent system end to end on JS/TS. *(Term 1)*
-3. SAST-guided harness generation with an automatic repair loop. *(both; single-loop in Term 1)*
-4. A fused SAST + fuzzing confidence score and a PoV per confirmed finding. *(Term 1 score; full PoV
-   in Term 2)*
+   a sandbox, and report a reproducing input. *(Term 1 ✓)*
+2. A working single-agent system end to end on JS/TS. *(Term 1 ✓)*
+3. SAST-guided harness generation with a rejection-sampling loop + an automatic repair loop that
+   feeds coverage, async-error, and detector-stub feedback back into the model. *(Term 1 ✓)*
+4. A fused SAST + fuzzing confidence score and a PoV per confirmed finding. *(Term 1 score ✓; full
+   PoV in Term 2)*
 5. Automatic code repair: propose a fix, accepted only if the PoV no longer triggers and existing
    tests still pass. *(Term 2)*
 6. The multi-agent system and a rigorous single-agent vs. multi-agent comparison (RQ3). *(Term 2)*
-7. Our own fine-tuned models in a cascade with a large model that steps in only on failure or
-   uncertainty. *(pilot in Term 1, full in Term 2)*
-8. A self-hosted dashboard that shows, per scanned project, every confirmed vulnerability and
-   whether it was fixed — with all data staying inside the organization. *(Term 2)*
-9. Generalization to Python as a second fuzzed language. *(Term 2)*
+7. **Our own fine-tuned harness-generation model**, served fully on-prem through an
+   OpenAI-compatible endpoint, measured head-to-head against a frontier API model on a
+   **leak-free 141-CVE benchmark across four vulnerability classes**. *(Term 1 ✓ — v8 at 70% vs
+   Claude Opus 5 at 86%; v9 with strict no-leakage guarantee at 62%)*
+8. **Correct the Jazzer.js confirmation oracle** so async findings are parsed, ordinary async
+   target errors do not end the run, and only the finding class's detector runs. *(Term 1 ✓)*
+9. A **GitHub Action**, **SARIF** output, a **VS Code extension**, and an **MCP server** so the
+   same tool runs in CI, in the IDE, and as a tool for autonomous agents. *(Term 1 ✓)*
+10. A self-hosted dashboard that shows, per scanned project, every confirmed vulnerability and
+    whether it was fixed — with all data staying inside the organization. *(Term 2)*
+11. Generalization to Python as a second fuzzed language. *(Term 2)*
 
 ## 5. System
 
