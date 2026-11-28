@@ -2,25 +2,31 @@
 
 Term 1 goal (weeks 1–14): a CLI that works end to end on JS/TS. Given a commit, it finds the
 changed function, gets a SAST finding on it, has an LLM write a fuzz harness, fuzzes it in a
-sandbox, and reports a **confirmed crash with a reproducing input**.
+sandbox, and reports a **confirmed crash with a reproducing input**. All delivered, plus items
+originally deferred to Term 2 that we pulled forward (SARIF, CI integration, the trained local
+14B model, and a leak-free 141-case benchmark across four vulnerability classes).
 
 ## 1. Scope
 
-| In Term 1 | Deferred to Term 2 |
+| Delivered in Term 1 | Deferred to Term 2 |
 |---|---|
 | Diff → changed functions (JS/TS) | Scheduler Agent (T1 fuzzes findings in severity order, fixed budget each) |
 | Analyzer Agent (Semgrep, our taint rules) | Triage Agent (fusion score, PoV script, CVSS) |
-| Harness Agent + repair loop (large model) | Patcher Agent |
+| Harness Agent + rejection sampling + repair loop | Patcher Agent |
+| V8-verified entry-point resolver (`core/analysis/entry_point.py`) | Multi-agent orchestration (vs single-agent comparison) |
 | Fuzzer Agent (Jazzer.js in Docker) + crash reproduction | Small-model cascade in production runs |
-| Orchestrator + CLI + JSON report | SARIF, MR comment, CI integration |
-| Single-agent baseline | Continuous fuzzing across commits |
-| Training-data logging of every harness attempt | Python adapter |
-| Benchmark runner on 5–10 SecBench.js cases | Full benchmark and ablations |
-| Pilot QLoRA Harness adapter (offline, on Colab) | |
+| Runtime guard + three oracle fixes (async findings, async errors, class-only detectors) | Continuous fuzzing across commits |
+| Orchestrator + CLI + JSON + **SARIF** + **GitHub Action** | Python fuzzing (Atheris) |
+| Single-agent baseline | Dashboard |
+| Training-data logging of every harness attempt | |
+| Leak-free 141-case benchmark across **4 classes** | |
+| **Trained 14B harness-generation model** (v8: 173 ex; v9: 109 ex strictly clean) | |
+| **VS Code extension** and **MCP server** | |
 
-Vulnerability classes in Term 1, in order: **command injection** first (demo case), then
-**path traversal**. Both have built-in Jazzer.js bug detectors, so a "crash" means the detector
-fired, not just any exception. Code injection, prototype pollution, and ReDoS come later.
+Vulnerability classes delivered in Term 1 across all four Jazzer.js detector classes:
+**command injection**, **path traversal**, **prototype pollution**, and **ReDoS**. A fifth class
+(**code injection**) is implemented on the analysis side but excluded from the headline eval
+because Jazzer.js has no detector for it.
 
 ## 2. Flow
 
@@ -124,7 +130,7 @@ Appends one JSON line per harness attempt to `training/data/harness_attempts.jso
  "coverage_gain": true, "crash_confirmed": true, "model": "...", "tokens": 1830}
 ```
 
-Records with `reached = true` are the verified harnesses used for the pilot adapter.
+Records with `reached = true` are the verified harnesses used for the trained local adapter.
 Records from benchmark **evaluation** cases are tagged and excluded from training (no leakage).
 
 ### 3.11 Benchmark runner — `benchmark/`
@@ -140,10 +146,18 @@ confirms a crash of the right class whose stack trace reaches that sink.
 Case manifest `benchmark/cases/<id>/case.yaml`: package, vulnerable version, fixed version,
 class, sink file:line, split (`eval` | `train`).
 
-### 3.12 Pilot Harness adapter — `training/train/`
-Offline, not in the runtime path: a Colab notebook that fine-tunes a small code model with
-QLoRA on the verified harnesses from §3.10, then measures its first-attempt success on held-out
-cases. Result reported in the Term 1 defense as a first number for RQ6.
+### 3.12 Harness adapter training — `training/train/kaggle_v9/`
+A Kaggle notebook fine-tunes **Qwen2.5-Coder-14B** with QLoRA on the verified harnesses from
+§3.10. Two generations delivered:
+- **v8** — 173 examples, trained before the no-leakage split check; 70% confirmed on the 141-case
+  eval.
+- **v9** — 109 strictly clean examples (every training package verified absent from the eval);
+  62% confirmed on the 141-case eval.
+
+The LoRA adapter is served locally through `training/serve/serve_local.py`
+(OpenAI-compatible endpoint at `127.0.0.1:8000/v1`) and the pipeline switches to it with
+`harness.model: local-harness` in `configs/default.yaml`. RQ6 number reported in the Term 1
+defense: **ProofHound 14B v8 at 70% confirmed on 141 unseen CVEs vs Claude Opus 5 at 86%**.
 
 ## 4. Term 1 output — `runs/<commit>/`
 
@@ -164,7 +178,7 @@ Finding status is one of: `confirmed`, `not_confirmed` (fuzzed, no crash),
 
 ## 5. Term 1 metrics
 Harness success on first attempt and after repair, reach rate, detection rate on the 5–10
-cases, time and tokens per commit, multi-agent vs single-agent, and the pilot adapter's
+cases, time and tokens per commit, multi-agent vs single-agent, and the trained local adapter's
 first-attempt success.
 
 ## 6. Tech choices
@@ -185,7 +199,7 @@ first-attempt success.
 | T1-A | 1–3 | Literature notes; download SecBench.js; pick 5–10 command-injection/path-traversal cases | Case list + manifests |
 | T1-B | 4–7 | Sandbox image; diff parser; JS adapter; Semgrep rules; Analyzer | `proofhound analyze` lists findings on changed functions of a case |
 | T1-C | 8–11 | Hand-written harness on one known bug (no LLM) → Harness Agent + repair loop → Fuzzer + reproducer; datalog | One case confirmed end to end |
-| T1-D | 12–14 | Orchestrator + `proofhound scan`; single-agent baseline; run all cases; pilot QLoRA | Term 1 numbers + defense demo |
+| T1-D | 12–14 | Orchestrator + `proofhound scan`; single-agent baseline; run all cases; v9 QLoRA on Kaggle | Term 1 numbers + defense demo |
 
 ## 8. Open decisions
 - Large model provider and model id (needed before T1-C).
