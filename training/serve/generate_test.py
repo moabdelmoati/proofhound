@@ -1,7 +1,7 @@
 """Smoke test: load base + adapter and generate one harness for a real pipeline prompt.
 
     python training/serve/generate_test.py --adapter models/harness-adapter --device cuda
-    python training/serve/generate_test.py --prompts runs/compare-claude/attempts_cli-opus5.jsonl --index 3
+    python training/serve/generate_test.py --prompts runs/compare/attempts_cli-opus5.jsonl --index 3
 
 Uses serve_local's loader and generator, so it shows exactly what the server would return.
 """

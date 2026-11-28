@@ -50,7 +50,7 @@
 
 | المورد | الحالة | الملاحظة |
 |---|---|---|
-| Claude API (7 keys) | ❌ **نفد الـ quota** | يحتاج تجديد billing |
+| Claude API | ❌ **نفد الـ quota** | يحتاج تجديد billing |
 | Claude Code Cloud | ✅ $54 متبقّي | **يخلص Nov 5** (11 يوم) |
 | Claude Pro subscription | ✅ Weekly 75% متبقّي | ينفع للـ orchestration |
 | Kaggle GPU | ✅ 30h/أسبوع مجاناً | للـ training |

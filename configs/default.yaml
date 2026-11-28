@@ -6,7 +6,7 @@ budgets:
   max_tokens_per_run: 200000
 
 harness:
-  model: cli-opus5     # key in `models` below
+  model: cli-opus5          # key in `models` below
   probe_time_s: 5             # short fuzz run used to check coverage growth
   small_model_repair_attempts: 2
   large_model_repair_attempts: 2
@@ -14,7 +14,7 @@ harness:
   entry_points: true          # verified access path to the sink in the prompt (compare.py: --entry-points)
 
 single_agent:                 # Term 1: one LLM drives every tool (proofhound scan --agent single)
-  model: cli-opus5     # key in `models` below; local-harness for the local model
+  model: cli-opus5          # key in `models` below; local-harness for the local model
   max_steps: 30               # model calls per run; the run budget above also applies
 
 sandbox:
@@ -53,21 +53,6 @@ models:
     model: ""                 # fill in the model id you want to use
     base_url: https://generativelanguage.googleapis.com/v1beta/openai/
     api_key_env: GEMINI_API_KEY
-  # Claude API gateway (OpenAI-compatible). Keys in .env; when one runs out of quota the client
-  # moves to the next key in fallback_key_envs.
-  cli-opus5:           # Claude via Claude API gateway (available: claude-sonnet-5, claude-opus-5.5)
-    provider: openai_compatible
-    model: claude-sonnet-5
-    base_url: https://api.anthropic.com/v1
-    api_key_env: ANTHROPIC_API_KEY
-    # Claude thinks before answering and the thinking comes out of this budget: keep headroom.
-    max_tokens: 16000
-  cli-opus5:             # stronger Claude for hard harnesses / escalation
-    provider: openai_compatible
-    model: claude-opus-5.5
-    base_url: https://api.anthropic.com/v1
-    api_key_env: ANTHROPIC_API_KEY
-    max_tokens: 16000
   local-harness:              # our fine-tuned Qwen2.5-Coder + LoRA, via training/serve/serve_local.py
     provider: openai_compatible
     model: harness

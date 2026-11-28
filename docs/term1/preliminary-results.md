@@ -1,11 +1,11 @@
 # ProofHound — Preliminary End-to-End Results (Term 1)
 
-First real run of the full pipeline with an LLM (claude-sonnet-5 via Claude API) on a 6-case
+First real run of the full pipeline with an LLM (claude-sonnet-5 ) on a 6-case
 subset of the benchmark. Raw data: `experiments/results/pipeline_subset.json`.
 
 ## Setup
 
-- Model: `claude-sonnet-5` (the smallest Claude on Claude API), guided mode (SAST source/sink in
+- Model: `claude-sonnet-5` (the smallest Claude), guided mode (SAST source/sink in
   the prompt), repair budget 2, fuzz 30 s per target, 3× crash reproduction.
 - 6 cases, 2 vulnerability classes (command-injection, path-traversal), both commit modes.
 
