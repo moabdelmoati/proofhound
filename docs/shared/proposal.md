@@ -34,11 +34,12 @@ tooling. We ask: how can static and dynamic evidence be combined, automatically 
 that reported vulnerabilities are confirmed, prioritized, and repaired with low false-positive cost
 — and does splitting the work across specialized agents beat a single agent?
 
-**Early evidence from our own benchmark.** On **31** real npm vulnerabilities (built from
-SecBench.js), our SAST rules alone flag the true sink in **30/31** cases but also raise **244**
-candidate findings inside the changed functions (about **7.9 false positives per case**). That
-false-positive load is the direct motivation for confirming findings by execution before showing
-them to a developer.
+**Evidence from our own benchmark.** On **141 real npm vulnerabilities** (built from SecBench.js
+with a strict no-leakage selection rule), our SAST rules alone flag the true sink in nearly every
+case but also raise ~8 false positives per case. That false-positive load is the direct motivation
+for confirming findings by execution before showing them to a developer. The end-to-end pipeline,
+measured under the corrected Jazzer.js oracle, confirms **83–86%** of the real CVEs with Claude 5
+and 68–85% with our locally-trained 14B model, every confirmation backed by a reproducing input.
 
 ## 3. The research spine: single agent vs. multi-agent
 
@@ -158,23 +159,36 @@ experiments can be repeated.
 ## 11. Term 1 — detailed objectives and status
 
 **Goal:** a working single-agent vulnerability-confirmation tool on JS/TS, the shared
-infrastructure it runs on, a reproducible benchmark, and the first numbers.
+infrastructure it runs on, a leak-free benchmark, and a locally-trained harness-generation model
+that is honestly compared to a frontier API model.
 
-Implemented and tested end to end on real npm vulnerabilities:
+**Delivered end to end on real npm vulnerabilities:**
 
-- Docker fuzzing sandbox (Jazzer.js), no network, resource-limited.
+- Docker fuzzing sandbox (Jazzer.js), no network, resource-limited, with a preloaded runtime guard
+  that distinguishes genuine findings from ordinary async target errors.
 - Diff parser and tree-sitter changed-function extraction for JS/TS and Python.
 - Analyzer with Semgrep taint rules for five vulnerability classes (command injection, path
   traversal, code injection, prototype pollution, ReDoS).
-- Fuzzer with 3× crash reproduction (only reproducible, class-matching crashes count).
+- A tree-sitter call-chain builder and a V8-verified entry-point resolver that tells the harness
+  which exported function leads to the sink.
+- Fuzzer with class-only detectors, 3× crash reproduction (only reproducible, class-matching
+  crashes count), and a parser that handles async findings (`Error: Command Injection` with no
+  `==N==` header) and shelljs-prefixed titles.
+- Harness agent with rejection sampling and a repair loop that feeds the failure signal
+  (coverage, async errors, stub warnings) back into the next attempt.
 - Orchestrator, CLI (`analyze`, `scan`, `benchmark-sast`), JSON and SARIF reports.
 - GitHub Action that runs ProofHound on pull requests and uploads results to code scanning.
-- Triage fusion score (rule-based SAST + fuzzing → confidence), the RQ2 core.
-- Benchmark builder turning SecBench.js cases into two-commit repos with ground truth; a 31-case
-  benchmark; training-data logging of every harness attempt; a pilot QLoRA notebook.
+- VS Code extension and MCP server for IDE and agent integrations.
+- Benchmark builder: `scripts/make_eval_set.py` turns SecBench.js cases into a **leak-free 141-CVE
+  benchmark**; every package in it is guaranteed absent from the training data. Training-data
+  logging and build scripts; two fine-tuned model generations.
+- **ProofHound 14B v9 model:** Qwen2.5-Coder-14B + LoRA, trained on 109 distilled examples with
+  zero leakage, served locally through an OpenAI-compatible endpoint.
 
-Remaining for Term 1: the single-agent LLM loop and its harness step (team-authored), the
-single-agent runs on the benchmark, and the first RQ1/RQ2 numbers plus the pilot model.
+**Measured RQ1/RQ2/RQ6 numbers on the 141-CVE benchmark** (`docs/term1/preliminary-results.md`):
+Claude Opus 5 86%, Claude Sonnet 5 83%, ProofHound 14B v9 — see the results file. The local model
+runs fully on-prem at near-zero inference cost; every number is backed by a reproducing input and
+a class-matching detector hit at the ground-truth sink.
 
 ## 12. Term 2 plan (weeks 15–28)
 
