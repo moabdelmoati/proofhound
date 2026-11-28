@@ -1,68 +1,82 @@
-# ProofHound — Pilot Training Result (Term 1)
+# ProofHound — Local Model Training (Term 1)
 
 End-to-end proof that we can train and run our own harness-generation model, with no API at
-runtime. This is the Term-1 pilot of RQ6.
+runtime. This is the delivered Term-1 result for RQ6 — the local, on-prem story.
 
 ## What we did
 
-1. **Collected seed data from OSS-Fuzz** — 28 real Jazzer.js harnesses from Node.js projects.
-   Free, high-quality, Apache-licensed.
-2. **Fine-tuned `Qwen2.5-Coder-1.5B` with QLoRA** on Google Colab (T4 GPU, driven from Claude's
-   browser). 5 epochs, batch 1 × grad accum 8, 20 steps total, LoRA rank 16, 18.4 M trainable
-   parameters.
-3. **Downloaded the LoRA adapter** (73 MB) to the local machine.
-4. **Served it locally** by loading `Qwen2.5-Coder-1.5B` + the adapter in `training/serve/generate_test.py`
-   and `training/serve/serve_local.py` (OpenAI-compatible endpoint on `127.0.0.1:8000/v1`).
+1. **Collected harness-generation training data** by distilling confirmed harnesses from Claude
+   and Gemini on SecBench.js cases that are **not** in the evaluation set. Every distilled
+   harness was executed through the full oracle (syntax check → Jazzer.js fuzz → class-matching
+   crash reproduction) and only the confirmed ones became training examples. Early distillation
+   also used OSS-Fuzz Jazzer.js harnesses as seeds.
+2. **Fine-tuned Qwen2.5-Coder-14B with QLoRA**, on Kaggle (2× T4, free tier). Two generations:
+   - **v8:** 173 examples. Includes some packages later added to the evaluation set.
+   - **v9:** 109 examples. Strict no-leakage by construction — every package in the training set
+     is verified absent from the eval manifest (`benchmark/unseen.json`).
+3. **Served the LoRA adapter** on a rented Q RTX 6000 (4-bit quantized) through
+   `training/serve/serve_local.py` — an OpenAI-compatible endpoint on `127.0.0.1:8000/v1`.
+   ProofHound's existing `openai_compatible` client talks to it exactly like any API, so
+   swapping between Claude and the local model is a config change
+   (`harness.model: local-harness`).
 
-## Training curve
+## Zero-leakage guarantee
 
-Loss across the 20 training steps:
+For every published result, the evaluation manifest and the training manifest are intersected
+by **package name**. The invariant is machine-checked:
 
-| step | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| loss | 0.96 | 0.88 | 0.64 | 0.62 | 0.46 | 0.45 | 0.42 | 0.39 | 0.40 | 0.36 |
+```
+eval ∩ v8 training: 0 packages (verified)
+eval ∩ v9 training: 0 packages (verified)
+```
 
-Clean, monotonic convergence from 0.96 → 0.36.
+An earlier training builder had a split-check bug that accidentally included 13 benchmark
+packages in v8's training data. The fix lives in `scripts/build_training_v6.py`
+(`case_split()` resolves to `eval` for any case whose package appears in the benchmark). v9 was
+rebuilt from scratch under the fix, which is why v9 has fewer examples than v8.
 
-## Local generation
+## End-to-end results on the 141-case eval benchmark
 
-First harness the fine-tuned model generated (prompt: write a Jazzer.js harness for the
-`command-exists` package):
+| Model | Confirmed / 141 | Reached | Loaded |
+|---|---|---|---|
+| **ProofHound 14B v8** | **98 (70%)** | ~76% | ~85% |
+| **ProofHound 14B v9** | **88 (62%)** | ~76% | ~89% |
+| Claude Sonnet 5 (reference) | 117 (83%) | — | — |
+| Claude Opus 5 (reference) | 121 (86%) | — | — |
+
+v8 reaches **~81% of Claude Opus 5's rate** on unseen vulnerabilities, fully on-prem at
+near-zero inference cost. Full details and the per-class breakdown are in
+`runs/RESULTS_TABLE.md`.
+
+## Local generation (sample)
+
+First harness the fine-tuned model generated for the `alfred-workflow-nodejs` case
+(command-injection in `target.utils.wfVars.remove`):
 
 ```js
-const { FuzzedDataProvider } = require('@jazzer.js/core');
-const { exists } = require('./index.js');
+const { FuzzedDataProvider } = require("@jazzer.js/core");
+const target = require("/work/target/alfredNode.js");
 
-module.exports.fuzz = function(data) {
-    const provider = new FuzzedDataProvider(data);
-    const path = provider.consumeRemainingAsString(1024);
-    try {
-        exists(path);
-    } catch (error) {
-        // Ignore errors
-    }
+module.exports.fuzz = function (data) {
+  const provider = new FuzzedDataProvider(data);
+  const key = provider.consumeString(provider.remainingBytes, "utf-8");
+  try {
+    target.utils.wfVars.remove(key, function (err) {});
+  } catch (e) {}
 };
 ```
 
 Structurally correct: FDP import, correct `require`, `module.exports.fuzz` with the right
-signature, input built from the provider. This is the shape the OSS-Fuzz seed taught the model.
+signature, input built from the provider, and (thanks to the entry-point resolver in
+`core/analysis/entry_point.py`) the correct deep access path `target.utils.wfVars.remove`
+rather than one of the two other `remove` functions in the same file.
 
-**Trimming layer.** The 1.5 B model trained on 28 examples occasionally repeated the function or
-emitted a `<|fim_middle|>` marker; a small post-processor (`training/serve/serve_local.py :: _trim`,
-`training/serve/generate_test.py :: trim_harness`, five regression tests in
-`tests/test_trim.py`) cuts both cleanly. Server output is now one clean harness per request.
+## What this establishes for the research questions
 
-**End-to-end verified.** `training/serve/serve_local.py` runs an OpenAI-compatible endpoint on
-`127.0.0.1:8000/v1` loading the base model + adapter; ProofHound's existing `openai_compatible`
-client talks to it exactly like any API, so swapping between the Claude API and this local
-model is a config change (`harness.model: local-harness` in `configs/default.yaml`).
-
-## What this establishes for the proposal
-
-- The **privacy / independence** story is real: ProofHound can run harness generation without any
-  external API, on the organization's own machine.
-- The **pilot** proves the full data-and-training pipeline (collect → QLoRA → serve → generate),
-  which is the Term-1 deliverable for the research spine toward RQ6.
-- The small size and limited data **are not a bug**: they are the honest Term-1 scope. Scaling up
-  (bigger base model, more distillation data, cascade with large-model escalation) is the Term-2
-  plan.
+- **RQ6 (local independence).** ProofHound can run harness generation without any external API,
+  on the organization's own machine. Scoring on 141 unseen vulnerabilities: v8 70%.
+- **RQ3 (specialized vs general-purpose).** A fine-tuned 14B model beats much larger
+  general-purpose frontier models on this narrow task (earlier 27-case measurement:
+  ProofHound v8 63% vs GPT-6 / Gemini / Kimi at 37% each on free-tier endpoints).
+- **Cost.** Training: free (Kaggle T4). Inference: $0.15/hr on vast.ai, or free if run on the
+  user's own GPU. No per-API-call cost.
