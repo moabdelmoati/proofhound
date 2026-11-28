@@ -1,0 +1,1230 @@
+cases: 141  models: ['local-harness']  fuzz: True
+
+[22lixian_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 6 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 2 attempt(s) | 1,753 tokens | 100.1s
+[adb-driver_0.1.8] 1 finding(s) (ground_truth only)
+Call chain:
+  1. execADBCommand(command: string, option: unknown)
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,135 tokens | 33.4s
+[alfred-workflow-nodejs_2.0.1] 1 finding(s) (ground_truth only)
+Call chain:
+  1. require(module).utils (provides Utils)
+  2. remove(key: unknown, callback: function)
+  3. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] loaded in 5 attempt(s) | 4,985 tokens | 188.6s
+[asset-cache_0.0.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 31 inside `loadFile()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 2 attempt(s) | 2,782 tokens | 93.5s
+[basic-static_2.0.2] 1 finding(s) (ground_truth only)
+Call chain:
+  1. basicStatic(options: object)
+  2. serveFile(req: unknown, res: object, stats: object, filePath: string, cache: unknown)
+  3. createReadStream(args: unknown)  — sink
+
+  [local-harness] loaded in 5 attempt(s) | 6,642 tokens | 316.1s
+[blamer_0.1.13] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 24 inside `module.exports()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,296 tokens | 41.9s
+[buns_1.1.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 678 inside `install()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 4 attempt(s) | 5,692 tokens | 263.9s
+[caihong_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 918 tokens | 58.7s
+[canvas-designer_1.2.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 36 inside `serverHandler()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,476 tokens | 71.6s
+[connection-tester_0.2.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. ConnectionTester(host: string, port: number, callbackOrConnectTimeout: function, callback: function)  — precondition: typeof callbackOrConnectTimeout === 'function' && typeof callbackOrConnectTimeout === 'number' && callbackOrConnectTimeout === undefined
+  2. testSync(host: string, port: number, connectTimeout: number)
+  3. toString(args: unknown)  — sink
+
+  [local-harness] confirmed in 3 attempt(s) | 5,937 tokens | 390.7s
+
+============================================================
+PROGRESS — 10/141 cases done
+============================================================
+model          findings  errors  syntax_ok  loaded     reached  confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  ---------  -------  ---------  ----------  -----------
+local-harness  10        0       10 (100%)  10 (100%)  8 (80%)  8 (80%)    3261        155.8      
+
+[cuciuci_1.1.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 7 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 889 tokens | 51.3s
+[curling_0.2.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 56 inside `exports.run()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,734 tokens | 41.1s
+[curljs_0.1.2] 1 finding(s) (ground_truth only)
+Call chain:
+  1. curl(url: string, options: function, callback: function)  — precondition: typeof options == "function"
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,001 tokens | 20.9s
+[cypserver_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 10 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,109 tokens | 61.8s
+[dcdcdcdcdc_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 9 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 4 attempt(s) | 5,183 tokens | 468.5s
+[diskusage-ng_0.2.6] 1 finding(s) (ground_truth only)
+Call chain:
+  1. diskusage(path: string, cb: function)  — precondition: path.indexOf('"') !== -1
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 3 attempt(s) | 3,405 tokens | 140.8s
+[dns-sync_0.1.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. resolve(hostname: string)  — precondition: response && response.code === 0
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] loaded in 5 attempt(s) | 5,135 tokens | 259.0s
+[dot-notes_3.2.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. create(obj: object, str: string, val: unknown)  — precondition: obj && typeof obj === 'object'  — sink
+
+  [local-harness] confirmed in 2 attempt(s) | 2,524 tokens | 85.8s
+[dot-object_2.1.2] 2 finding(s) (ground_truth only)
+Call chain:
+  1. set(path: string, val: array, obj: array, merge: unknown)  — sink
+
+  [local-harness] reached in 5 attempt(s) | 6,887 tokens | 286.9s
+Call chain:
+  1. set(path: string, val: array, obj: array, merge: unknown)  — sink
+
+  [local-harness] reached in 5 attempt(s) | 7,179 tokens | 362.0s
+[dset_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 6 inside `module.exports()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 940 tokens | 41.6s
+
+============================================================
+PROGRESS — 20/141 cases done
+============================================================
+model          findings  errors  syntax_ok  loaded     reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  ---------  --------  ---------  ----------  -----------
+local-harness  21        0       21 (100%)  21 (100%)  18 (86%)  16 (76%)   3266        160.9      
+
+[ducktype_1.2.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. ducktype(args: unknown)
+  2. test(object: unknown)  — sink
+
+  [local-harness] reached in 5 attempt(s) | 9,069 tokens | 286.1s
+[easy-node-server_1.2.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 49 inside `createServer()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 10,836 tokens | 625.4s
+[ex-http-frame_1.0.2] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 41 inside `res.sendfile()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] loaded in 5 attempt(s) | 8,720 tokens | 274.0s
+[expand-hash_1.0.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 19 inside `set()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] loaded in 5 attempt(s) | 5,391 tokens | 256.3s
+[express-blinker_0.0.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 181 inside `Blinker()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,857 tokens | 61.1s
+[extend-merge_1.0.5] 1 finding(s) (ground_truth only)
+Call chain:
+  1. baseExtend(args: unknown, merge: unknown)
+  2. slice(args: unknown)  — sink
+
+  [local-harness] reached in 5 attempt(s) | 7,183 tokens | 459.7s
+[exxxxxxxxxxx_1.0.2] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 38 inside `res.sendfile()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 3 attempt(s) | 5,179 tokens | 171.8s
+[fast-http_0.1.3] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 35 inside `module.exports()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,720 tokens | 141.4s
+[fast-json-patch_2.0.4] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 28 inside `replace()`.
+To reach it from your harness entry point:
+
+  `replace()` is called from `fast-json-patch.js` (line 152).
+  The module exports: `exports.getValueByPointer`, `exports.applyOperation`, `exports.applyPatch`, `exports.applyReducer`, `exports.validator`, `exports.validate`
+  Start by requiring the module and calling an exported function.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,887 tokens | 62.7s
+[fbr-client_1.0.3] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 53 inside `serverHandler()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 7,393 tokens | 475.1s
+
+============================================================
+PROGRESS — 30/141 cases done
+============================================================
+model          findings  errors  syntax_ok  loaded    reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  --------  --------  ---------  ----------  -----------
+local-harness  31        0       31 (100%)  29 (94%)  24 (77%)  20 (65%)   4123        199.7      
+
+[ffmpeg-sdk_0.0.5] 1 finding(s) (ground_truth only)
+Call chain:
+  1. execute(command: string)
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,240 tokens | 29.5s
+[find-process_1.4.4] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 19 inside `exec()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,768 tokens | 33.6s
+[flat-wrap_1.0.2] 2 finding(s) (ground_truth only)
+Call chain:
+  1. unflatten(target: array, opts: object)  — precondition: target && typeof(target) === 'object' && !(target instanceof Date)
+  2. recUnflatten({ baseObj, depth = 1, config }: object)  — precondition: !baseObj || (baseObj && typeof(baseObj) !== 'object' && !isBuffer && !isArray)
+  3. join(args: unknown)  — sink
+
+  [local-harness] loaded in 5 attempt(s) | 10,215 tokens | 489.6s
+Call chain:
+  1. unflatten(target: array, opts: object)  — precondition: target && typeof(target) === 'object' && !(target instanceof Date)
+  2. recUnflatten({ baseObj, depth = 1, config }: object)  — precondition: !baseObj || (baseObj && typeof(baseObj) !== 'object' && !isBuffer && !isArray)
+  3. join(args: unknown)  — sink
+
+  [local-harness] confirmed in 4 attempt(s) | 7,827 tokens | 300.4s
+[freespace_1.0.4] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 51 inside `exports.check()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,566 tokens | 32.5s
+[gamebutler_1.0.4] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 69 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 2 attempt(s) | 3,398 tokens | 147.1s
+[gaoxuyan_1.1.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 8 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 2 attempt(s) | 1,869 tokens | 131.8s
+[gedi_1.6.3] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 393 inside `setPathDirtyState()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 6,968 tokens | 256.2s
+[getstats_1.0.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 37 inside `serverHandler()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 11,086 tokens | 997.8s
+[gfm-srv_1.1.2] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 65 inside `method()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] loaded in 5 attempt(s) | 8,453 tokens | 250.1s
+[git-add-remote_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 21 inside `addRemote()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 5 attempt(s) | 5,796 tokens | 292.5s
+
+============================================================
+PROGRESS — 40/141 cases done
+============================================================
+model          findings  errors  syntax_ok  loaded    reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  --------  --------  ---------  ----------  -----------
+local-harness  42        0       42 (100%)  38 (90%)  31 (74%)  27 (64%)   4476        217.9      
+
+[git-dummy-commit_1.3.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 37 inside `module.exports()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] reached in 5 attempt(s) | 5,734 tokens | 377.0s
+[git-lib_1.6.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. add(files: string)
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] syntax_ok in 5 attempt(s) | 4,409 tokens | 150.3s
+[git_0.1.5] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 232 inside `execute_git_call()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] loaded in 5 attempt(s) | 5,535 tokens | 266.0s
+[giting_0.0.7] 1 finding(s) (ground_truth only)
+Call chain:
+  1. pull(repo: object, cb: function)
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] syntax_ok in 5 attempt(s) | 5,636 tokens | 209.9s
+[gm_1.20.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 72 inside `compare()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] loaded in 5 attempt(s) | 9,078 tokens | 356.0s
+[goserv_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 63 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,376 tokens | 69.4s
+[hangersteak_0.2.2] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 61 inside `pipe()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] loaded in 5 attempt(s) | 6,850 tokens | 437.2s
+[hdsdhhksjd_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 7 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 2 attempt(s) | 2,067 tokens | 150.1s
+[hftp_0.0.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 91 inside `hftp()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 9,904 tokens | 534.4s
+[highlight.js_10.4.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 858 inside `MultiRegex.exec()`.
+To reach it from your harness entry point:
+
+  `MultiRegex.exec()` is not directly exported.
+  Module exports: `module.exports`
+  Trace the source to find which exported function leads to `MultiRegex.exec()`.
+
+  [local-harness] loaded in 5 attempt(s) | 5,122 tokens | 181.7s
+
+============================================================
+PROGRESS — 50/141 cases done
+============================================================
+model          findings  errors  syntax_ok  loaded    reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  --------  --------  ---------  ----------  -----------
+local-harness  52        0       52 (100%)  45 (87%)  34 (65%)  29 (56%)   4687        228.6      
+
+[hostr_2.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 56 inside `module.exports()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,753 tokens | 42.9s
+[hot-formula-parser_3.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 258 inside `anonymous()`.
+To reach it from your harness entry point:
+
+  `anonymous()` is called from `formula-parser.js` (line 13912).
+  The module exports: `exports.Parser`, `exports.parse`
+  Start by requiring the module and calling an exported function.
+
+  [local-harness] reached in 5 attempt(s) | 10,127 tokens | 433.6s
+[html-parse-stringify_2.0.0] 5 finding(s) (ground_truth only)
+Call chain:
+  1. parse(e: array, t: object)
+  2. r(e: array)  — precondition: i&&(r.name=i[1],(t[i[1].toLowerCase()]||"/"===e.charAt(e.length-2))&&(r.voidElement=!0),r.name.startsWith("!--"))
+  3. reduce(args: unknown)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,540 tokens | 58.5s
+Call chain:
+  1. parse(e: array, t: object)
+  2. r(e: array)  — precondition: i&&(r.name=i[1],(t[i[1].toLowerCase()]||"/"===e.charAt(e.length-2))&&(r.voidElement=!0),r.name.startsWith("!--"))
+  3. reduce(args: unknown)  — sink
+
+  [local-harness] confirmed in 2 attempt(s) | 3,080 tokens | 99.5s
+Call chain:
+  1. parse(e: array, t: object)
+  2. r(e: array)  — precondition: i&&(r.name=i[1],(t[i[1].toLowerCase()]||"/"===e.charAt(e.length-2))&&(r.voidElement=!0),r.name.startsWith("!--"))
+  3. reduce(args: unknown)  — sink
+
+  [local-harness] confirmed in 2 attempt(s) | 3,080 tokens | 94.9s
+Call chain:
+  1. parse(e: array, t: object)
+  2. r(e: array)  — precondition: i&&(r.name=i[1],(t[i[1].toLowerCase()]||"/"===e.charAt(e.length-2))&&(r.voidElement=!0),r.name.startsWith("!--"))
+  3. reduce(args: unknown)  — sink
+
+  [local-harness] confirmed in 2 attempt(s) | 3,137 tokens | 103.9s
+Call chain:
+  1. parse(e: array, t: object)
+  2. r(e: array)  — precondition: i&&(r.name=i[1],(t[i[1].toLowerCase()]||"/"===e.charAt(e.length-2))&&(r.voidElement=!0),r.name.startsWith("!--"))
+  3. reduce(args: unknown)  — sink
+
+  [local-harness] confirmed in 2 attempt(s) | 3,104 tokens | 99.8s
+[http-file-server_0.2.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 200 inside `openFile()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 8,848 tokens | 321.2s
+[ini-parser_0.0.2] 1 finding(s) (ground_truth only)
+Call chain:
+  1. parse(string: string)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,000 tokens | 34.3s
+[ion-parser_0.5.2] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 359 inside `Scope.set()`.
+To reach it from your harness entry point:
+
+  `Scope.set()` is not directly exported.
+  Module exports: `module.exports`
+  Trace the source to find which exported function leads to `Scope.set()`.
+
+  [local-harness] loaded in 5 attempt(s) | 6,122 tokens | 450.4s
+[js-extend_0.0.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 17 inside `extend()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] reached in 5 attempt(s) | 5,508 tokens | 354.5s
+[json-pointer_0.6.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. api(obj: unknown, pointer: unknown, value: unknown)  — precondition: arguments.length === 3 && arguments.length === 2
+  2. set(obj: array, pointer: array, value: unknown)  — precondition: nextTok === '-' && Array.isArray(obj)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,167 tokens | 39.6s
+[json8-merge-patch_1.0.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 25 inside `apply()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] reached in 5 attempt(s) | 5,822 tokens | 430.3s
+[kill-by-port_0.0.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 8 inside `exports.killByPort()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 850 tokens | 28.6s
+
+============================================================
+PROGRESS — 60/141 cases done
+============================================================
+model          findings  errors  syntax_ok  loaded    reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  --------  --------  ---------  ----------  -----------
+local-harness  66        0       66 (100%)  58 (88%)  46 (70%)  38 (58%)   4528        219.3      
+
+[kill-port-process_0.0.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 44 inside `killPortProcess()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 3 attempt(s) | 4,521 tokens | 239.0s
+[killing_1.0.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 35 inside `module.exports()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,310 tokens | 32.6s
+[libnested_1.5.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. set(obj: unknown, path: string, value: unknown)  — precondition: obj && isBasic(path)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,591 tokens | 44.0s
+[lihuini_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 905 tokens | 58.8s
+[lodash_4.17.11] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 2559 inside `baseAssignValue()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] loaded in 5 attempt(s) | 5,892 tokens | 326.6s
+[looppake_3.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 9 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 921 tokens | 72.3s
+[lsof_0.1.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 37 inside `exports.rawTcpPort()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,853 tokens | 39.2s
+[lutils-merge_0.2.6] 1 finding(s) (ground_truth only)
+Call chain:
+  1. merge(params: object)  — precondition: params.assigning
+  2. _reducer(options: object)
+  3. _iterate(obj1: unknown, obj2: object, depth: unknown, options: object)  — precondition: --depth < 0  — sink
+
+  [local-harness] reached in 5 attempt(s) | 7,503 tokens | 420.2s
+[madlib-object-utils_0.1.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 56 inside `getAndCreate()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,736 tokens | 47.6s
+[marked_0.3.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 662 inside `InlineLexer.prototype.output()`.
+To reach it from your harness entry point:
+
+  `InlineLexer.prototype.output()` is not directly exported.
+  Module exports: `module.exports`
+  Trace the source to find which exported function leads to `InlineLexer.prototype.output()`.
+
+  [local-harness] reached in 5 attempt(s) | 9,085 tokens | 306.4s
+
+============================================================
+PROGRESS — 70/141 cases done
+============================================================
+model          findings  errors  syntax_ok  loaded    reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  --------  --------  ---------  ----------  -----------
+local-harness  76        0       76 (100%)  68 (89%)  55 (72%)  45 (59%)   4397        211.4      
+
+[mcstatic_0.0.20] 1 finding(s) (ground_truth only)
+Call chain:
+  1. streamResponse(res: object, file: string, stat: object, next: function)
+  2. createReadStream(args: unknown)  — sink
+
+  [local-harness] confirmed in 5 attempt(s) | 6,208 tokens | 260.1s
+[merge-options_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 73 inside `mergeKeys()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] reached in 5 attempt(s) | 8,927 tokens | 398.8s
+[merge-recursive_0.0.3] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 66 inside `recurser()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] reached in 5 attempt(s) | 6,607 tokens | 386.2s
+[mergify_1.0.2] 1 finding(s) (ground_truth only)
+Call chain:
+  1. mergify(o: array)
+  2. merge(x: array, y: array)  — precondition: y === undefined && y === null || x == null && (isPojo(x) || Array.isArray(x)) && isPojo(y) && Array.isArray(x) && Array.isArray(y) && typeof x.add === 'function' && typeof y.add === 'function'  — sink
+
+  [local-harness] confirmed in 2 attempt(s) | 3,344 tokens | 177.9s
+[minimist_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 189 inside `setKey()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] loaded in 5 attempt(s) | 5,615 tokens | 308.4s
+[mithril_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 982 inside `parseQueryString()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 8,977 tokens | 554.3s
+[mobile-detect_1.3.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 375 inside `impl.findMatch()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] reached in 5 attempt(s) | 5,409 tokens | 323.4s
+[my-sn_1.0.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 41 inside `readFile()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 7,881 tokens | 602.7s
+[myprolyz_1.1.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 9 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 932 tokens | 58.8s
+[myserve111_1.1.2] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 851 tokens | 47.9s
+
+============================================================
+PROGRESS — 80/141 cases done
+============================================================
+model          findings  errors  syntax_ok  loaded    reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  --------  --------  ---------  ----------  -----------
+local-harness  86        0       86 (100%)  76 (88%)  62 (72%)  49 (57%)   4522        223.0      
+
+[nested-property_0.0.5] 1 finding(s) (ground_truth only)
+Call chain:
+  1. setNestedProperty(object: object, property: string, value: unknown)  — precondition: object && typeof object == "object"  — sink
+
+  [local-harness] loaded in 5 attempt(s) | 5,369 tokens | 205.0s
+[nitro-server_1.3.3] 1 finding(s) (ground_truth only)
+Call chain:
+  1. runServer(rootpath: object, options: string)  — precondition: typeof rootpath === 'object' && rootpath != null
+  2. readFile(args: unknown)  — sink
+
+  [local-harness] loaded in 5 attempt(s) | 10,976 tokens | 944.9s
+[node-df_0.1.4] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 41 inside `df()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,493 tokens | 64.8s
+[node-key-sender_1.0.11] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 117 inside `module.execute()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,017 tokens | 43.6s
+[node-mpv_0.12.2] 1 finding(s) (ground_truth only)
+Call chain:
+  1. mpv(options: object, mpv_args: unknown)
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] loaded in 5 attempt(s) | 9,780 tokens | 305.8s
+[node-oojs_1.4.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 65 inside `setPath()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,183 tokens | 47.2s
+[node-simple-router_0.10.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. Router(options: object)
+  2. dispatch["static"](pathname: string, req: unknown, res: object)
+  3. createReadStream(args: unknown)  — sink
+
+  [local-harness] confirmed in 4 attempt(s) | 7,488 tokens | 249.1s
+[node-static-webserver_0.0.1] 1 finding(s) (ground_truth only)
+Call chain:
+  1. _responseFile(response: object, filename: string, stats: object, lastModifiedSince: unknown)  — precondition: filename && lastModifiedSince === lastModified
+  2. createReadStream(args: unknown)  — sink
+
+  [local-harness] syntax_ok in 5 attempt(s) | 9,462 tokens | 399.5s
+[node-unrar_0.1.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. _execute(args: array, dstPath: string, cb: function)
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,080 tokens | 42.2s
+[npm-help_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 13 inside `exports.latestVersion()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 864 tokens | 27.6s
+
+============================================================
+PROGRESS — 90/141 cases done
+============================================================
+model          findings  errors  syntax_ok  loaded    reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ---------  --------  --------  ---------  ----------  -----------
+local-harness  96        0       96 (100%)  85 (89%)  67 (70%)  55 (57%)   4558        224.1      
+
+[objection_2.0.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. set(obj: unknown, path: string, value: unknown)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,148 tokens | 49.6s
+[papaparse_5.1.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 1142 inside `testFloat()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] reached in 5 attempt(s) | 9,516 tokens | 309.3s
+[peiserver_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 13 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,135 tokens | 64.5s
+[pidusage_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 108 inside `ps()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,120 tokens | 46.5s
+[property-expr_2.0.2] 1 finding(s) (ground_truth only)
+Call chain:
+  1. setter(data: unknown, value: unknown)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,684 tokens | 47.6s
+[ps-visitor_0.0.2] 1 finding(s) (ground_truth only)
+Call chain:
+  1. kill(pid: string, signal: string)
+  2. then(args: unknown)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,029 tokens | 32.6s
+[ritp_1.0.5] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 53 inside `main()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 4 attempt(s) | 7,187 tokens | 377.9s
+[roar-pidusage_1.1.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 103 inside `ps()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,125 tokens | 37.4s
+[rtcmulticonnection-client_1.0.5] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 30 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 5,857 tokens | 289.4s
+[run-this-place_1.0.2] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 53 inside `main()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 8,825 tokens | 402.0s
+
+============================================================
+PROGRESS — 100/141 cases done
+============================================================
+model          findings  errors  syntax_ok   loaded    reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ----------  --------  --------  ---------  ----------  -----------
+local-harness  106       0       106 (100%)  93 (88%)  75 (71%)  62 (58%)   4493        218.6      
+
+[serverhuwenhui_1.1.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 892 tokens | 58.6s
+[serverlyj333_1.1.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 9 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 995 tokens | 59.7s
+[serversyysyy_1.1.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 18 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,042 tokens | 52.0s
+[serveryztyzt_1.4.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 2 attempt(s) | 1,752 tokens | 100.4s
+[shenliru3_1.3.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 7 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 848 tokens | 45.3s
+[shit-server_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 76 inside `processFile()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 10,367 tokens | 711.8s
+[shvl_2.0.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 10 inside `set()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 995 tokens | 48.5s
+[simple-markdown_0.7.2] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 492 inside `match()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] loaded in 5 attempt(s) | 4,234 tokens | 174.6s
+[songcaihong_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 918 tokens | 58.9s
+[static-server-gx_1.2.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 7 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 952 tokens | 56.0s
+
+============================================================
+PROGRESS — 110/141 cases done
+============================================================
+model          findings  errors  syntax_ok   loaded     reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ----------  ---------  --------  ---------  ----------  -----------
+local-harness  116       0       116 (100%)  102 (88%)  83 (72%)  70 (60%)   4304        211.5      
+
+[statichttpserver_0.9.7] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 28 inside `module.exports()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,102 tokens | 45.1s
+[stattic_0.2.3] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 117 inside `module.exports.listen()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 9,324 tokens | 459.4s
+[strider-git_1.0.3] 1 finding(s) (ground_truth only)
+Call chain:
+  1. getBranches(config: string, privkey: unknown, done: function)  — precondition: config.auth.type === 'ssh'
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] reached in 5 attempt(s) | 6,316 tokens | 369.4s
+[theme-core_0.2.5] 1 finding(s) (ground_truth only)
+Call chain:
+  1. sh(cmd: string, exitOnError: unknown, cb: function)
+  2. exec(cmd: string, cb: function)  — sink
+
+  [local-harness] confirmed in 2 attempt(s) | 2,498 tokens | 71.2s
+[tinyserver_0.1.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 52 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,549 tokens | 70.7s
+[ua-parser-js_0.7.22] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 98 inside `rgx()`.
+To reach it from your harness entry point:
+
+  `rgx()` is not directly exported.
+  Module exports: `exports.UAParser`
+  Trace the source to find which exported function leads to `rgx()`.
+
+  [local-harness] reached in 5 attempt(s) | 9,063 tokens | 307.7s
+[uekw1511server_1.0.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 14 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 905 tokens | 55.9s
+[undefsafe_2.0.2] 1 finding(s) (ground_truth only)
+Call chain:
+  1. undefsafe(obj: unknown, path: string, value: unknown, __res: unknown)  — precondition: obj === undefined || obj === null  — sink
+
+  [local-harness] reached in 5 attempt(s) | 8,793 tokens | 336.5s
+[ussasasa_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 8 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 951 tokens | 58.7s
+[utils-extend_1.0.8] 1 finding(s) (ground_truth only)
+Call chain:
+  1. extend(target: array, source: array)  — sink
+
+  [local-harness] reached in 5 attempt(s) | 9,856 tokens | 412.9s
+
+============================================================
+PROGRESS — 120/141 cases done
+============================================================
+model          findings  errors  syntax_ok   loaded     reached   confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ----------  ---------  --------  ---------  ----------  -----------
+local-harness  126       0       126 (100%)  111 (88%)  92 (73%)  75 (60%)   4362        212.1      
+
+[vboxmanage.js_1.0.6] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 76 inside `VBoxManage.manage()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,307 tokens | 56.2s
+[@vivaxy-here_3.1.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 11 inside `module.exports()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 821 tokens | 33.6s
+[wangguojing123_1.3.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 10 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 968 tokens | 56.4s
+[welcomyzt_1.1.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 866 tokens | 48.7s
+[wenluhong111_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 902 tokens | 50.4s
+[wenluhong1_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 2 attempt(s) | 1,783 tokens | 97.7s
+[whereis_0.4.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 4 inside `whereis()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,316 tokens | 45.3s
+[wintiwebdev_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 16 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] syntax_ok in 5 attempt(s) | 5,422 tokens | 356.7s
+[wrlc_0.2.5] 1 finding(s) (ground_truth only)
+Call chain:
+  1. serve(options: object, callback: function)
+  2. createReadStream(args: unknown)  — sink
+
+  [local-harness] confirmed in 1 attempt(s) | 1,394 tokens | 105.5s
+[x-assign_0.1.4] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 34 inside `apply()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] reached in 5 attempt(s) | 7,235 tokens | 555.2s
+
+============================================================
+PROGRESS — 130/141 cases done
+============================================================
+model          findings  errors  syntax_ok   loaded     reached    confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ----------  ---------  ---------  ---------  ----------  -----------
+local-harness  136       0       136 (100%)  120 (88%)  101 (74%)  83 (61%)   4203        206.8      
+
+[xbhxbh_1.1.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 8 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 3 attempt(s) | 2,690 tokens | 153.9s
+[y18n_3.2.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 156 inside `Y18N.prototype.updateLocale()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] reached in 5 attempt(s) | 4,851 tokens | 348.3s
+[yargs-parser_6.0.0] 1 finding(s) (ground_truth only)
+Call chain:
+  1. Parser(args: array, opts: object)
+  2. parse(args: array, opts: array)
+  3. setKey(obj: unknown, keys: array, value: array)  — sink
+
+  [local-harness] loaded in 5 attempt(s) | 8,041 tokens | 322.9s
+[yjmyjmyjm_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 922 tokens | 74.6s
+[yxxserver_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 4 attempt(s) | 3,782 tokens | 270.3s
+[yyooopack_3.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 2 attempt(s) | 1,850 tokens | 122.0s
+[yzt_1.4.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 5 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 899 tokens | 55.1s
+[zhanglina_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 10 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 2 attempt(s) | 2,074 tokens | 146.1s
+[zs123_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 13 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,059 tokens | 52.6s
+[zwserver_0.1.1] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 32 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,236 tokens | 65.7s
+
+============================================================
+PROGRESS — 140/141 cases done
+============================================================
+model          findings  errors  syntax_ok   loaded     reached    confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ----------  ---------  ---------  ---------  ----------  -----------
+local-harness  146       0       146 (100%)  130 (89%)  110 (75%)  91 (62%)   4103        203.7      
+
+[zxyserver_1.0.0] 1 finding(s) (ground_truth only)
+## Call chain to reach the sink
+The sink is at line 10 inside `<anonymous>()`.
+To reach it from your harness entry point:
+
+  No obvious exports found. Check `module.exports` in the full source.
+
+  [local-harness] confirmed in 1 attempt(s) | 1,016 tokens | 68.3s
+
+================================================================================
+SUMMARY
+================================================================================
+model          findings  errors  syntax_ok   loaded     reached    confirmed  avg_tokens  avg_seconds
+-------------  --------  ------  ----------  ---------  ---------  ---------  ----------  -----------
+local-harness  147       0       147 (100%)  131 (89%)  111 (76%)  92 (63%)   4082        202.8      
+
+model          vuln_class           findings  errors  syntax_ok  loaded     reached   confirmed  avg_tokens  avg_seconds
+-------------  -------------------  --------  ------  ---------  ---------  --------  ---------  ----------  -----------
+local-harness  code-injection       1         0       1 (100%)   1 (100%)   1 (100%)  0 (0%)     10127       433.6      
+local-harness  command-injection    34        0       34 (100%)  32 (94%)   26 (76%)  25 (74%)   3192        135.6      
+local-harness  path-traversal       66        0       66 (100%)  54 (82%)   49 (74%)  49 (74%)   3635        204.1      
+local-harness  prototype-pollution  34        0       34 (100%)  32 (94%)   25 (74%)  13 (38%)   5175        263.2      
+local-harness  redos                12        0       12 (100%)  12 (100%)  10 (83%)  5 (42%)    5453        195.5      
+
+-> runs\eval141-v9\summary.json
