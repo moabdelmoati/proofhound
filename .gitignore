@@ -47,3 +47,6 @@ benchmark/demo-case/
 
 # Evaluation set: junctions into benchmark/cases and training/cases (manifest benchmark/unseen.json is tracked)
 benchmark/unseen/
+
+# Defense bundle: local only (contains student PII)
+docs/defense-bundle/
